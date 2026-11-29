@@ -109,7 +109,12 @@ function markSolved(key, index) {
 }
 
 function openView(view, query = "") {
-  for (const section of views) section.hidden = section.id !== `view-${view}`;
+  for (const section of views) {
+    const visible = section.id === `view-${view}`;
+    if (visible && section.hidden) section.classList.add("view-enter");
+    if (!visible) section.classList.remove("view-enter");
+    section.hidden = !visible;
+  }
   for (const tab of tabs) {
     if (tab.dataset.view === view) tab.setAttribute("aria-current", "page");
     else tab.removeAttribute("aria-current");

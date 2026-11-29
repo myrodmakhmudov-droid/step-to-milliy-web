@@ -122,7 +122,8 @@ button {
   min-height: 49px;
   font-size: .72rem;
 }
-.bottom-nav button[aria-current="page"] { color: var(--accent); background: var(--mint); }
+.bottom-nav button { color: var(--muted); transition: color 160ms ease; }
+.bottom-nav button[aria-current="page"] { color: var(--accent); }
 details, .exercise, .panel { background: var(--surface); border: 1px solid var(--line); border-radius: .85rem; padding: .9rem 1rem; }
 details[open] { border-color: var(--accent); }
 summary { cursor: pointer; color: var(--accent); }
@@ -134,3 +135,34 @@ summary strong { color: var(--ink); display: block; margin-left: 1rem; }
 .choices, .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 #feedback.incorrect { border-left: 3px solid #a65335; padding: .5rem .75rem; background: #fff1ea; }
 .muted { color: var(--muted); }
+
+.home-content {
+  display: grid;
+  align-content: start;
+  gap: .75rem;
+  min-height: calc(100svh - 10rem);
+}
+.math-quote {
+  display: grid;
+  grid-template-columns: clamp(74px, 24vw, 115px) minmax(0, 1fr);
+  align-items: center;
+  gap: .85rem;
+  margin: 0;
+  padding: .9rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+.math-quote img { display: block; width: 100%; height: auto; border-radius: .65rem; }
+.math-quote blockquote { margin: 0 0 .45rem; font-weight: 650; }
+.math-quote figcaption { color: var(--muted); font-size: .85rem; }
+.math-quote a { color: var(--accent); }
+@keyframes view-enter {
+  from { opacity: .72; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.view-enter { animation: view-enter 180ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .view-enter { animation: none; }
+  .bottom-nav button { transition: none; }
+}
