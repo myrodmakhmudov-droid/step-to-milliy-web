@@ -4,12 +4,12 @@
   --page: #231016;
   --page-text: #fff4f3;
   --page-muted: #e2c2cb;
-  --surface: #fff;
-  --ink: #142f2a;
-  --muted: #47615a;
-  --accent: #105648;
-  --mint: #c6eade;
-  --line: #bad9ce;
+  --surface: #fff7f5;
+  --ink: #341b24;
+  --muted: #71505d;
+  --accent: #78354c;
+  --tint: #efd3db;
+  --line: #dec0ca;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -64,7 +64,7 @@ button {
   align-items: center;
   gap: .6rem;
   padding: 0 .85rem;
-  background: var(--mint);
+  background: var(--tint);
   color: var(--accent);
   border: 1px solid transparent;
   border-radius: .9rem;
@@ -92,7 +92,7 @@ button {
   min-height: 106px;
   padding: .7rem .35rem;
   border-color: transparent;
-  box-shadow: 0 4px 12px #164e4012;
+  box-shadow: 0 4px 12px #210b1740;
 }
 .tile-icon, .daily .arrow { color: var(--accent); }
 .tile-icon svg { width: 1.9rem; height: 1.9rem; }
@@ -109,7 +109,7 @@ button:active:not(:disabled) { opacity: .78; }
   min-height: 66px;
   padding: .65rem 1rem;
   text-align: left;
-  background: var(--mint);
+  background: var(--tint);
 }
 .daily .arrow { margin-left: auto; font-size: 1.25rem; }
 .bottom-nav {
@@ -136,11 +136,11 @@ button:active:not(:disabled) { opacity: .78; }
   padding: .35rem .1rem;
   min-height: 49px;
   font-size: .72rem;
-  color: #52645f;
+  color: var(--muted);
   transition: color 160ms ease, transform 160ms ease;
 }
 .bottom-nav button[aria-current="page"] {
-  color: #102c25;
+  color: var(--ink);
   font-weight: 850;
   transform: scale(1.08);
 }
@@ -149,12 +149,13 @@ details, .exercise, .panel { background: var(--surface); border: 1px solid var(-
 details[open] { border-color: var(--accent); }
 summary { cursor: pointer; color: var(--accent); }
 summary strong { color: var(--ink); display: block; margin-left: 1rem; }
-.formula, #feedback.correct { background: var(--mint); border-radius: .45rem; padding: .5rem .75rem; }
+.formula, #feedback.correct { background: var(--tint); border-radius: .45rem; padding: .5rem .75rem; }
 .formula { font-weight: 700; }
+#feedback.correct { background: #e5eee4; color: #304b35; }
 .practice, #next, #exam-start { border-color: var(--accent); background: var(--accent); color: var(--surface); }
 .exercise { margin-top: 1rem; scroll-margin-bottom: 5rem; }
 .choices, .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
-#feedback.incorrect { border-left: 3px solid #a65335; padding: .5rem .75rem; background: #fff1ea; }
+#feedback.incorrect { border-left: 3px solid #9b3d53; padding: .5rem .75rem; background: #fae4e8; }
 .muted { color: var(--muted); }
 
 .home-content {
