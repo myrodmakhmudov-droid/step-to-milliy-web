@@ -1,7 +1,9 @@
 :root {
   color-scheme: light;
   font: 100%/1.5 system-ui, sans-serif;
-  --page: #f1f8f5;
+  --page: #231016;
+  --page-text: #fff4f3;
+  --page-muted: #e2c2cb;
   --surface: #fff;
   --ink: #142f2a;
   --muted: #47615a;
@@ -11,7 +13,16 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--page); color: var(--ink); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 95% 5%, #4e2435 0%, transparent 62%),
+    linear-gradient(155deg, #321820, var(--page) 58%, #361b27);
+  background-attachment: fixed;
+}
+:where(button, a, input, summary) { -webkit-tap-highlight-color: transparent; }
 main {
   width: min(100% - 2rem, 42rem);
   margin: 0 auto;
@@ -31,10 +42,11 @@ main {
 }
 svg { width: 1.45rem; height: 1.45rem; flex: none; }
 .brand-mark, .tile-icon { display: grid; place-items: center; flex: none; }
-.hero h1 { margin: 0; font-size: clamp(2rem, 8vw, 3.8rem); line-height: 1.1; }
-.hero p { margin: .35rem 0 .2rem; color: var(--muted); }
+.hero h1 { color: var(--page-text); margin: 0; font-size: clamp(2rem, 8vw, 3.8rem); line-height: 1.1; }
+.hero p { margin: .35rem 0 .2rem; color: var(--page-muted); }
 section { display: grid; gap: .75rem; }
 section > h2, .panel h3 { margin: 0; }
+[id^="view-"] > h2, #no-topics { color: var(--page-text); }
 button {
   font: inherit;
   font-weight: 700;
@@ -46,7 +58,7 @@ button {
   color: var(--ink);
   background: var(--surface);
 }
-:where(button, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+:where(button, summary, a):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .search {
   display: flex;
   align-items: center;
@@ -86,7 +98,10 @@ button {
 .tile-icon svg { width: 1.9rem; height: 1.9rem; }
 .tile strong, .daily strong { display: block; }
 .tile small, .daily small { display: block; color: var(--muted); font-weight: 400; margin-top: .2rem; }
-.tile:hover, .daily:hover { border-color: var(--accent); }
+@media (hover: hover) {
+  .tile:hover, .daily:hover { border-color: var(--accent); }
+}
+button:active:not(:disabled) { opacity: .78; }
 .daily {
   display: flex;
   align-items: center;
@@ -121,9 +136,15 @@ button {
   padding: .35rem .1rem;
   min-height: 49px;
   font-size: .72rem;
+  color: #52645f;
+  transition: color 160ms ease, transform 160ms ease;
 }
-.bottom-nav button { color: var(--muted); transition: color 160ms ease; }
-.bottom-nav button[aria-current="page"] { color: var(--accent); }
+.bottom-nav button[aria-current="page"] {
+  color: #102c25;
+  font-weight: 850;
+  transform: scale(1.08);
+}
+.bottom-nav button[aria-current="page"] svg { stroke-width: 2.25; }
 details, .exercise, .panel { background: var(--surface); border: 1px solid var(--line); border-radius: .85rem; padding: .9rem 1rem; }
 details[open] { border-color: var(--accent); }
 summary { cursor: pointer; color: var(--accent); }
@@ -140,23 +161,36 @@ summary strong { color: var(--ink); display: block; margin-left: 1rem; }
   display: grid;
   align-content: start;
   gap: .75rem;
-  min-height: calc(100svh - 10rem);
 }
 .math-quote {
   display: grid;
-  grid-template-columns: clamp(74px, 24vw, 115px) minmax(0, 1fr);
-  align-items: center;
   gap: .85rem;
   margin: 0;
-  padding: .9rem;
-  border: 1px solid var(--line);
+  padding: 1.15rem;
+  border: 1px solid #754455;
   border-radius: 1rem;
-  background: var(--surface);
+  background: linear-gradient(145deg, #462531, #301821);
+  color: var(--page-text);
+  text-align: center;
 }
-.math-quote img { display: block; width: 100%; height: auto; border-radius: .65rem; }
-.math-quote blockquote { margin: 0 0 .45rem; font-weight: 650; }
-.math-quote figcaption { color: var(--muted); font-size: .85rem; }
-.math-quote a { color: var(--accent); }
+.math-quote img {
+  display: block;
+  width: min(100%, 16rem);
+  aspect-ratio: 1;
+  height: auto;
+  object-fit: cover;
+  object-position: center 32%;
+  justify-self: center;
+  border-radius: .75rem;
+}
+.quote-text { max-width: 30rem; margin: 0 auto; }
+.math-quote blockquote {
+  margin: 0 0 .75rem;
+  font: 1.22rem/1.42 Georgia, serif;
+}
+.math-quote figcaption { display: grid; gap: .15rem; color: var(--page-muted); font-size: .88rem; }
+.math-quote a { color: inherit; text-underline-offset: .16em; }
+.math-quote a:focus-visible { outline-color: var(--page-text); }
 @keyframes view-enter {
   from { opacity: .72; transform: translateY(5px); }
   to { opacity: 1; transform: translateY(0); }
