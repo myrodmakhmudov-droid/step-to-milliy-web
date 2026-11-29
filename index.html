@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Step To Milliy — Математика</title>
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="brand">Step To Milliy</p>
+      <h1>Математика<br>по темам</h1>
+      <p class="intro">Три темы для разминки перед тестом.</p>
+    </header>
+    <section aria-label="Темы для разминки">
+      <details id="linear" open>
+        <summary>Алгебра <strong>Линейные уравнения</strong></summary>
+        <p class="formula">ax + b = 0 ⇒ x = −b/a</p>
+        <p>При a ≠ 0 перенеси b вправо и раздели обе части на a.</p>
+        <button type="button" class="practice">Проверить знания</button>
+      </details>
+      <details id="triangle">
+        <summary>Геометрия <strong>Теорема Пифагора</strong></summary>
+        <p class="formula">c² = a² + b²</p>
+        <p>В прямоугольном треугольнике c — гипотенуза, a и b — катеты.</p>
+        <button type="button" class="practice">Проверить знания</button>
+      </details>
+      <details id="trig">
+        <summary>Тригонометрия <strong>Синус и косинус</strong></summary>
+        <p class="formula">sin² α + cos² α = 1</p>
+        <p>В прямоугольном треугольнике синус и косинус острого угла — отношения катетов к гипотенузе.</p>
+        <button type="button" class="practice">Проверить знания</button>
+      </details>
+    </section>
+    <section id="exercise" class="exercise" aria-labelledby="exercise-title" hidden>
+      <h2 id="exercise-title" tabindex="-1"></h2>
+      <p id="question"></p>
+      <div id="choices" class="choices"></div>
+      <p id="feedback" role="status"></p>
+      <div class="actions">
+        <button type="button" id="review" hidden>К правилу</button>
+        <button type="button" id="next" hidden>Похожая задача</button>
+      </div>
+    </section>
+    <footer>Практика на этой странице не сохраняется. Профиль, приглашения и награды доступны в боте.</footer>
+  </main>
+  <script src="practice.js"></script>
+</body>
+</html>

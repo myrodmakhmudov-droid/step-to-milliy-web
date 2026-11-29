@@ -1,0 +1,46 @@
+:root {
+  color-scheme: dark;
+  font: 100%/1.55 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--black); color: var(--cream); }
+main { width: min(100% - 2rem, 42rem); margin: 0 auto; padding: 3rem 0; }
+header { border-top: 3px solid var(--gold); padding: 1.2rem 0 1.8rem; }
+.brand { color: var(--gold); text-transform: uppercase; letter-spacing: .14em; font-weight: 700; }
+h1 { font: 500 clamp(2.5rem, 9vw, 5.5rem)/.99 Georgia, serif; margin: 1.5rem 0 1rem; }
+.intro, footer { color: #cfc7b2; }
+section { display: grid; gap: .75rem; }
+details { background: var(--graphite); border-radius: .65rem; padding: .9rem 1.1rem; }
+details[open] { box-shadow: inset 3px 0 var(--gold); }
+summary { cursor: pointer; color: var(--gold); }
+summary strong { color: var(--cream); display: block; font-size: 1.2rem; margin-left: 1rem; }
+summary:focus-visible { outline: 2px solid var(--gold); outline-offset: .25rem; }
+.formula { background: var(--green); border-radius: .35rem; padding: .5rem .75rem; font-weight: 700; }
+footer { margin-top: 1.6rem; font-size: .9rem; }
+
+[hidden] { display: none !important; }
+button {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--gold);
+  border-radius: .45rem;
+  padding: .48rem .78rem;
+  min-height: 44px;
+  color: var(--cream);
+  background: var(--black);
+}
+button:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+.practice, #next { background: var(--gold); color: var(--black); }
+.exercise {
+  margin-top: 1.25rem;
+  border-top: 3px solid var(--gold);
+  border-radius: .65rem;
+  padding: .9rem 1.1rem;
+  background: var(--graphite);
+}
+.exercise h2 { margin: 0; font-size: 1.28rem; }
+.choices, .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+#feedback.correct, #feedback.incorrect { padding: .6rem .7rem; border-radius: .35rem; }
+#feedback.correct { background: var(--green); }
+#feedback.incorrect { border-left: 3px solid var(--gold); background: var(--black); }
