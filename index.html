@@ -24,7 +24,7 @@
         <div class="tiles">
             <button class="tile" type="button" data-view="topics"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-3-7-3-10-2v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7-1-10 2Zm0 0v15"/></svg></span><span><strong>Справочник</strong><small>Теория и формулы</small></span></button>
             <button class="tile" type="button" data-view="practice"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m4 16-1 5 5-1L21 7l-4-4L4 16Zm10-10 4 4"/></svg></span><span><strong>Практика</strong><small>Задачи по темам</small></span></button>
-            <button class="tile" type="button" data-view="exams"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5H4v16h16V5h-4M8 3h8v5H8zM8 13l2 2 4-4m-6 7h8"/></svg></span><span><strong>Пробные экзамены</strong><small>Демо-вариант</small></span></button>
+            <button class="tile" type="button" data-view="exams"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5H4v16h16V5h-4M8 3h8v5H8zM8 13l2 2 4-4m-6 7h8"/></svg></span><span><strong>Пробные экзамены</strong><small>Миллий · 1 вариант</small></span></button>
             <button class="tile" type="button" data-view="progress"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V13h4v8zm6 0V8h4v13zm6 0V3h4v18z"/></svg></span><span><strong>Прогресс</strong><small>Решённые задачи</small></span></button>
         </div>
         <button type="button" class="daily" id="daily">
@@ -47,22 +47,25 @@
     <section id="view-topics" aria-labelledby="topics-title" hidden>
       <h2 id="topics-title">Справочник</h2>
       <p id="no-topics" hidden>По этому запросу ничего не найдено.</p>
-      <details id="linear" open>
-        <summary>Алгебра <strong>Линейные уравнения</strong></summary>
-        <p class="formula">ax + b = 0 ⇒ x = −b/a</p>
-        <p>При a ≠ 0 перенеси b вправо и раздели обе части на a.</p>
+      <details id="mock1-percent" open>
+        <summary>Арифметика <strong>Проценты и смеси</strong></summary>
+        <p class="formula">Среднее по долям = w₁p₁ + w₂p₂, где w₁ + w₂ = 1</p>
+        <p>Когда себестоимость единицы одинакова, общая прибыль в процентах — среднее отдельных процентов, взвешенных по долям товара.</p>
+        <p>МОК № 6. Концентрация в растворе A вдвое выше, чем в B. Смешали 3 л A и 2 л B, получили 24 %. Если в B концентрация p %, то (3·2p + 2p)/5 = 24. Отсюда p = 15 и в A было 30 %.</p>
         <button type="button" class="practice">Проверить знания</button>
       </details>
-      <details id="triangle">
-        <summary>Геометрия <strong>Теорема Пифагора</strong></summary>
-        <p class="formula">c² = a² + b²</p>
-        <p>В прямоугольном треугольнике c — гипотенуза, a и b — катеты.</p>
+      <details id="mock1-algebra">
+        <summary>Алгебра <strong>Замена переменной</strong></summary>
+        <p class="formula">t = |x − a| ≥ 0 ⇒ x = a ± t</p>
+        <p>Повторяющееся выражение можно обозначить новой переменной. Учитывай её допустимые значения и после решения вернись к исходной переменной.</p>
+        <p>МОК № 18. f(x) = x³ + 6x² + 12x + 10. Представим f(x) как (x + 2)³ + 2. Тогда f(∛7 − 2) = 7 + 2 = 9.</p>
         <button type="button" class="practice">Проверить знания</button>
       </details>
-      <details id="trig">
-        <summary>Тригонометрия <strong>Синус и косинус</strong></summary>
-        <p class="formula">sin² α + cos² α = 1</p>
-        <p>В прямоугольном треугольнике синус и косинус острого угла — отношения катетов к гипотенузе.</p>
+      <details id="mock1-trig">
+        <summary>Тригонометрия <strong>Преобразование выражений</strong></summary>
+        <p class="formula">max(a sin t + b cos t) = √(a² + b²)</p>
+        <p>Выражение a sin t + b cos t имеет амплитуду √(a² + b²). При t ∈ ℝ его максимум равен амплитуде.</p>
+        <p>МОК № 22. Найдём cos(2 arctg(3/4)). При t = arctg(3/4) получаем cos 2t = (1 − tg²t)/(1 + tg²t) = (1 − 9/16)/(1 + 9/16) = 7/25.</p>
         <button type="button" class="practice">Проверить знания</button>
       </details>
     </section>
@@ -73,10 +76,11 @@
     <section id="view-exams" hidden>
       <h2>Пробные экзамены</h2>
       <div class="panel">
-        <h3>Демо-вариант</h3>
-        <p>Три задачи из текущего справочника.</p>
-        <button id="exam-start" type="button">Начать демо</button>
+        <h3>Миллий · 1 вариант</h3>
+        <p>Тренировка по трём задачам из первого МОКа. Полный вариант доступен в чате бота в разделе «МОКи» → «Миллий».</p>
+        <button id="exam-start" type="button">Начать тренировку</button>
         <p id="exam-result" role="status"></p>
+        <a href="https://t.me/StepToEduBot">Открыть чат с ботом</a>
       </div>
     </section>
     <section id="view-progress" hidden>
@@ -103,6 +107,6 @@
     <button type="button" data-view="practice"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m4 16-1 5 5-1L21 7l-4-4L4 16Zm10-10 4 4"/></svg><span>Практика</span></button>
     <button type="button" data-view="progress"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V13h4v8zm6 0V8h4v13zm6 0V3h4v18z"/></svg><span>Прогресс</span></button>
   </nav>
-  <script src="practice.js?v=quote-nav"></script>
+  <script src="practice.js?v=mock1"></script>
 </body>
 </html>
