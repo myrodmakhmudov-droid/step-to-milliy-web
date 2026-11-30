@@ -223,3 +223,48 @@ summary strong { color: var(--ink); display: block; margin-left: 1rem; }
   .view-enter { animation: none; }
   .bottom-nav button, .app-header, .header-back { transition: none; }
 }
+
+.booking-entry { justify-content: space-between; }
+.booking-panel > p { margin: .55rem 0 0; }
+.calendar-heading {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  text-align: center;
+  gap: .3rem;
+  margin-bottom: .75rem;
+}
+.calendar-heading h3 { text-transform: capitalize; }
+.calendar-heading button { padding: 0; font-size: 1.45rem; }
+.calendar-heading button:disabled { opacity: .4; cursor: default; }
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: .2rem;
+  text-align: center;
+  align-items: center;
+}
+.calendar-grid small, .calendar-grid span { color: var(--muted); }
+.calendar-grid span, .calendar-grid button { line-height: 1; }
+.calendar-grid button { padding: .3rem 0; }
+.calendar-grid button[data-open="true"] { background: var(--tint); }
+.calendar-grid button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+.calendar-hint { font-size: .85rem; }
+.booking-status { font-weight: 750; color: var(--accent); }
+.booking-facts { display: grid; gap: .45rem; margin: .75rem 0; }
+.booking-facts div { display: grid; grid-template-columns: minmax(5rem, 30%) 1fr; gap: .4rem; }
+.booking-facts dt { color: var(--muted); }
+.booking-facts dd { margin: 0; font-weight: 650; }
+#booking-info h4, #booking-info ul { margin: .55rem 0; }
+#booking-info ul { padding-inline-start: 1.2rem; }
+#booking-countdown { padding: .5rem .7rem; border-radius: .55rem; background: var(--tint); }
+.booking-action {
+  display: block;
+  padding: .65rem .85rem;
+  border-radius: .65rem;
+  background: var(--accent);
+  color: var(--surface);
+  text-align: center;
+  font-weight: 750;
+  text-decoration: none;
+}

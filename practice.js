@@ -170,3 +170,147 @@ document.querySelector("#exam-start").onclick = () => {
   document.querySelector("#exam-result").textContent = "";
   showExercise(catalog[0], 0, { position: 0, score: 0 });
 };
+
+const firstMockMonth = Date.UTC(2026, 10, 1);
+const firstMockDate = "2026-11-15";
+const mockResults = {
+  "2026-11-15": "https://t.me/SteptoMILLIY/72",
+  "2026-11-22": "https://t.me/SteptoMILLIY/85",
+};
+const registrationDates = new Set(["2026-12-06", "2026-12-13"]);
+const tashkentDate = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "Asia/Tashkent", year: "numeric", month: "2-digit", day: "2-digit",
+});
+const mockMonthLabel = new Intl.DateTimeFormat("ru", {
+  timeZone: "UTC", month: "long", year: "numeric",
+});
+const mockDayLabel = new Intl.DateTimeFormat("ru", {
+  timeZone: "UTC", day: "numeric", month: "long",
+});
+const calendarGrid = document.querySelector("#calendar-grid");
+const calendarPrev = document.querySelector("#calendar-prev");
+const calendarNext = document.querySelector("#calendar-next");
+const bookingDetails = document.querySelector("#booking-details");
+const bookingStatus = document.querySelector("#booking-status");
+const bookingInfo = document.querySelector("#booking-info");
+const bookingTimer = document.querySelector("#booking-countdown");
+const bookingAction = document.querySelector("#booking-action");
+const openingMonth = new Date(Math.max(Date.UTC(2026, 11, 1), Date.parse(tashkentDate.format(new Date()))));
+let calendarMonth = Date.UTC(openingMonth.getUTCFullYear(), openingMonth.getUTCMonth(), 1);
+let selectedMock = null;
+
+function registrationDeadline(date) {
+  return Date.parse(`${date}T08:00:00+05:00`);
+}
+
+function renderCalendar() {
+  const month = new Date(calendarMonth);
+  const year = month.getUTCFullYear();
+  const monthIndex = month.getUTCMonth();
+  const days = new Date(Date.UTC(year, monthIndex + 1, 0)).getUTCDate();
+  const cells = [];
+
+  for (const weekday of ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]) {
+    const label = document.createElement("small");
+    label.textContent = weekday;
+    cells.push(label);
+  }
+  const offset = (month.getUTCDay() + 6) % 7;
+  for (let gap = 0; gap < offset; gap += 1) cells.push(document.createElement("span"));
+
+  for (let day = 1; day <= days; day += 1) {
+    const value = new Date(Date.UTC(year, monthIndex, day));
+    const date = value.toISOString().slice(0, 10);
+    const isMock = value.getUTCDay() === 0 && date >= firstMockDate;
+    const cell = document.createElement(isMock ? "button" : "span");
+    cell.textContent = day;
+    if (isMock) {
+      cell.type = "button";
+      cell.dataset.date = date;
+      cell.dataset.open = registrationDates.has(date) && Date.now() < registrationDeadline(date);
+      cell.setAttribute("aria-label", mockDayLabel.format(value));
+      cell.setAttribute("aria-pressed", String(selectedMock === date));
+      cell.onclick = () => {
+        selectedMock = date;
+        for (const button of calendarGrid.querySelectorAll("button")) {
+          button.setAttribute("aria-pressed", String(button === cell));
+        }
+        renderMockDetails();
+        bookingDetails.scrollIntoView({block: "nearest"});
+      };
+    }
+    cells.push(cell);
+  }
+  document.querySelector("#calendar-month").textContent = mockMonthLabel.format(month);
+  calendarPrev.disabled = calendarMonth <= firstMockMonth;
+  calendarGrid.replaceChildren(...cells);
+}
+
+function renderMockDetails() {
+  bookingDetails.hidden = !selectedMock;
+  if (!selectedMock) return;
+  const time = Date.now();
+  const passed = time >= Date.parse(`${selectedMock}T12:00:00+05:00`);
+  const remaining = registrationDeadline(selectedMock) - time;
+  const confirmedDate = registrationDates.has(selectedMock);
+  const open = confirmedDate && remaining > 0;
+  const dateText = mockDayLabel.format(new Date(selectedMock));
+
+  document.querySelector("#booking-date").textContent = dateText;
+  bookingInfo.hidden = !open;
+  bookingTimer.hidden = !open;
+  bookingAction.hidden = true;
+  bookingAction.removeAttribute("href");
+  if (passed) {
+    bookingStatus.textContent = "Пройден";
+    bookingAction.textContent = mockResults[selectedMock] ? "Открыть результаты" : "Посмотреть канал с результатами";
+    bookingAction.href = mockResults[selectedMock] ?? "https://t.me/SteptoMILLIY";
+    bookingAction.hidden = false;
+  } else if (open) {
+    bookingStatus.textContent = "Регистрация открыта";
+    document.querySelector("#booking-time").textContent = `${dateText}, воскресенье, 12:00 (Ташкент)`;
+    const hours = Math.floor(remaining / 3600000);
+    const duration = hours === 0 ? "меньше часа" : `${Math.floor(hours / 24)} дн. ${hours % 24} ч.`;
+    bookingTimer.textContent = `До конца регистрации: ${duration}. Закрытие в 08:00 по Ташкенту.`;
+    const draft = `Здравствуйте, я по поводу регистрации на пробный экзамен по нац.сертификату по математике на ${dateText}`;
+    bookingAction.textContent = "Зарегистрироваться";
+    bookingAction.href = `https://t.me/AnonimMaestro?text=${encodeURIComponent(draft)}`;
+    bookingAction.hidden = false;
+  } else {
+    bookingStatus.textContent = confirmedDate || remaining <= 0
+      ? "Регистрация закрыта" : "Регистрация скоро откроется";
+  }
+}
+
+function moveCalendarMonth(offset) {
+  const month = new Date(calendarMonth);
+  calendarMonth = Date.UTC(month.getUTCFullYear(), month.getUTCMonth() + offset, 1);
+  selectedMock = null;
+  renderCalendar();
+  renderMockDetails();
+}
+
+calendarPrev.onclick = () => moveCalendarMonth(-1);
+calendarNext.onclick = () => moveCalendarMonth(1);
+bookingAction.onclick = event => {
+  if (registrationDates.has(selectedMock) &&
+      bookingAction.href.startsWith("https://t.me/AnonimMaestro?") &&
+      Date.now() >= registrationDeadline(selectedMock)) {
+    event.preventDefault();
+    refreshBooking();
+    return;
+  }
+  const openTelegramLink = window.Telegram?.WebApp?.openTelegramLink;
+  if (openTelegramLink) {
+    event.preventDefault();
+    window.Telegram.WebApp.openTelegramLink(bookingAction.href);
+  }
+};
+function refreshBooking() {
+  for (const cell of calendarGrid.querySelectorAll("[data-open='true']")) {
+    if (Date.now() >= registrationDeadline(cell.dataset.date)) cell.dataset.open = false;
+  }
+  renderMockDetails();
+}
+renderCalendar();
+setInterval(refreshBooking, 15000);
