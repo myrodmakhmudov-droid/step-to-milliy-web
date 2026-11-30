@@ -20,13 +20,18 @@ const choices = document.querySelector("#choices");
 const feedback = document.querySelector("#feedback");
 const review = document.querySelector("#review");
 const next = document.querySelector("#next");
+const dailyResult = document.querySelector("#daily-result");
+const dailyStreak = document.querySelector("#daily-streak");
+const streakBadge = document.querySelector("#streak-badge");
 
-function showExercise(topic, index = 0, exam = null) {
+function showExercise(topic, index = 0, exam = null, dailyDate = null) {
   const [prompt, options, correct, explanation] = topics[topic.id][index];
   exercise.hidden = false;
-  title.textContent = exam ? `МОК № 1 · ${exam.position + 1} из ${catalog.length}`
+  exercise.classList.toggle("daily-exercise", Boolean(dailyDate));
+  dailyResult.hidden = true;
+  title.textContent = dailyDate ? "Задача дня" : exam ? `МОК № 1 · ${exam.position + 1} из ${catalog.length}`
     : index === 0 ? "Проверка знаний" : "Похожая задача";
-  question.textContent = prompt;
+  question.textContent = dailyDate ? prompt.replace(/^МОК № \d+\. /u, "") : prompt;
   feedback.textContent = "";
   feedback.className = "";
   review.hidden = true;
@@ -40,8 +45,13 @@ function showExercise(topic, index = 0, exam = null) {
       feedback.textContent = `${solved ? "Верно!" : "Пока неверно."} ${explanation}`;
       feedback.className = solved ? "correct" : "incorrect";
       if (solved) markSolved(topic.id, index);
+      if (dailyDate) {
+        if (solved) saveDailySolve(dailyDate);
+        dailyStreak.textContent = `🔥 Серия: ${updateStreak()}`;
+        dailyResult.hidden = false;
+      }
       review.hidden = Boolean(exam);
-      next.hidden = !exam && index > 0;
+      next.hidden = Boolean(dailyDate) || (!exam && index > 0);
       if (exam) {
         for (const answer of choices.children) answer.disabled = true;
         exam.score += Number(solved);
@@ -121,7 +131,7 @@ function openView(view, query = "") {
     section.hidden = !visible;
   }
   for (const tab of tabs) {
-    if (tab.dataset.view === view) tab.setAttribute("aria-current", "page");
+    if (tab.dataset.view === (view === "daily" ? "practice" : view)) tab.setAttribute("aria-current", "page");
     else tab.removeAttribute("aria-current");
   }
   exercise.hidden = true;
@@ -152,15 +162,15 @@ document.querySelector("#search-form").onsubmit = event => {
   openView("topics", document.querySelector("#search").value);
 };
 document.querySelector("#daily").onclick = () => {
-  const now = new Date();
-  const day = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
+  const date = tashkentDate.format(new Date());
+  const day = Date.parse(date) / dayMilliseconds;
   const slot = day % totalQuestions;
-  openView("practice");
+  openView("daily");
+  updateStreak();
   let offset = slot;
   for (const topic of catalog) {
     if (offset < topics[topic.id].length) {
-      showExercise(topic, offset);
-      title.textContent = "Задача дня";
+      showExercise(topic, offset, null, date);
       break;
     }
     offset -= topics[topic.id].length;
@@ -181,6 +191,48 @@ const registrationDates = new Set(["2026-12-06", "2026-12-13"]);
 const tashkentDate = new Intl.DateTimeFormat("sv-SE", {
   timeZone: "Asia/Tashkent", year: "numeric", month: "2-digit", day: "2-digit",
 });
+const dayMilliseconds = 86400000;
+const dailyStorageKey = "step-to-edu:daily:solved";
+const solvedDates = new Set();
+try {
+  const storedDates = JSON.parse(localStorage.getItem(dailyStorageKey) || "[]");
+  if (Array.isArray(storedDates)) {
+    for (const date of storedDates) {
+      if (typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/u.test(date)) solvedDates.add(date);
+    }
+  }
+} catch {
+  // The current session still counts when browser storage is unavailable.
+}
+
+function saveDailySolve(date) {
+  solvedDates.add(date);
+  try {
+    localStorage.setItem(dailyStorageKey, JSON.stringify([...solvedDates]));
+  } catch {
+    // Keep the streak in this session if browser storage is unavailable.
+  }
+}
+
+function updateStreak() {
+  const today = tashkentDate.format(new Date());
+  let day = Date.parse(today);
+  if (!solvedDates.has(today)) day -= dayMilliseconds;
+  let count = 0;
+  while (solvedDates.has(new Date(day).toISOString().slice(0, 10))) {
+    count += 1;
+    day -= dayMilliseconds;
+  }
+  const remainder = count % 100;
+  const ending = remainder >= 11 && remainder <= 14 ? "дней"
+    : count % 10 === 1 ? "день" : [2, 3, 4].includes(count % 10) ? "дня" : "дней";
+  const label = `${count} ${ending}`;
+  document.querySelector("#streak-count").textContent = count;
+  streakBadge.setAttribute("aria-label", `Серия: ${label}`);
+  return label;
+}
+updateStreak();
+
 const mockMonthLabel = new Intl.DateTimeFormat("ru", {
   timeZone: "UTC", month: "long", year: "numeric",
 });
@@ -311,6 +363,7 @@ function refreshBooking() {
     if (Date.now() >= registrationDeadline(cell.dataset.date)) cell.dataset.open = false;
   }
   renderMockDetails();
+  updateStreak();
 }
 renderCalendar();
 setInterval(refreshBooking, 15000);

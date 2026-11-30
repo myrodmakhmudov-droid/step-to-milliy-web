@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <title>Step To Edu — Математика</title>
   <link rel="stylesheet" href="palette.css">
-  <link rel="stylesheet" href="styles.css?v=mock-calendar">
+  <link rel="stylesheet" href="styles.css?v=daily-streak">
 </head>
 <body>
   <main>
@@ -14,7 +14,11 @@
       <button type="button" class="header-back" id="header-back" aria-label="Назад" data-view="home" disabled>
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg>
       </button>
-      <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-3-7-3-10-2v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7-1-10 2Zm0 0v15"/></svg></span> Step To Edu</div>
+      <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-3-7-3-10-2v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7-1-10 2Zm0 0v15"/></svg></span> Step To Edu
+        <span class="streak-badge" id="streak-badge" aria-label="Серия: 0 дней">
+          <span aria-hidden="true">🔥</span> <strong aria-hidden="true" id="streak-count">0</strong>
+        </span>
+      </div>
     </header>
     <section id="view-home">
       <div class="home-content">
@@ -137,6 +141,10 @@
       <p id="question"></p>
       <div id="choices" class="choices"></div>
       <p id="feedback" role="status"></p>
+      <div id="daily-result" class="daily-result" hidden>
+        <p id="daily-streak" role="status"></p>
+        <p class="muted">Правильные ответы участников · пока нет общих данных</p>
+      </div>
       <div class="actions">
         <button type="button" id="review" hidden>К правилу</button>
         <button type="button" id="next" hidden>Похожая задача</button>
@@ -150,6 +158,6 @@
     <button type="button" data-view="progress"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V13h4v8zm6 0V8h4v13zm6 0V3h4v18z"/></svg><span>Прогресс</span></button>
   </nav>
   <script defer src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script defer src="practice.js?v=mock-calendar"></script>
+  <script defer src="practice.js?v=daily-streak"></script>
 </body>
 </html>
