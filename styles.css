@@ -28,11 +28,33 @@ main {
   margin: 0 auto;
   padding: max(.7rem, env(safe-area-inset-top)) 0 calc(6.5rem + env(safe-area-inset-bottom));
 }
+.app-header {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0rem minmax(0, 1fr);
+  align-items: center;
+  margin-bottom: 1rem;
+  transition: grid-template-columns 200ms ease;
+}
+.app-header.has-back { grid-template-columns: 3.25rem minmax(0, 1fr); }
+.header-back {
+  position: absolute;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-.3rem);
+  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
+}
+.app-header.has-back .header-back { opacity: 1; visibility: visible; transform: translateX(0); }
 .brand {
+  grid-column: 2;
   display: flex;
   align-items: center;
   gap: .75rem;
-  margin-bottom: 1rem;
   padding: .85rem 1.1rem;
   border-radius: 1rem;
   background: var(--accent);
@@ -199,5 +221,5 @@ summary strong { color: var(--ink); display: block; margin-left: 1rem; }
 .view-enter { animation: view-enter 180ms ease-out; }
 @media (prefers-reduced-motion: reduce) {
   .view-enter { animation: none; }
-  .bottom-nav button { transition: none; }
+  .bottom-nav button, .app-header, .header-back { transition: none; }
 }

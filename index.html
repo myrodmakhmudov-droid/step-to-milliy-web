@@ -6,11 +6,16 @@
   <meta name="color-scheme" content="light">
   <title>Step To Edu — Математика</title>
   <link rel="stylesheet" href="palette.css">
-  <link rel="stylesheet" href="styles.css?v=burgundy-palette">
+  <link rel="stylesheet" href="styles.css?v=header-back">
 </head>
 <body>
   <main>
-    <header class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-3-7-3-10-2v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7-1-10 2Zm0 0v15"/></svg></span> Step To Edu</header>
+    <header class="app-header">
+      <button type="button" class="header-back" id="header-back" aria-label="Назад" data-view="home" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg>
+      </button>
+      <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-3-7-3-10-2v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7-1-10 2Zm0 0v15"/></svg></span> Step To Edu</div>
+    </header>
     <section id="view-home">
       <div class="home-content">
         <div class="hero">
@@ -107,6 +112,6 @@
     <button type="button" data-view="practice"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m4 16-1 5 5-1L21 7l-4-4L4 16Zm10-10 4 4"/></svg><span>Практика</span></button>
     <button type="button" data-view="progress"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V13h4v8zm6 0V8h4v13zm6 0V3h4v18z"/></svg><span>Прогресс</span></button>
   </nav>
-  <script src="practice.js?v=mock1"></script>
+  <script src="practice.js?v=header-back"></script>
 </body>
 </html>

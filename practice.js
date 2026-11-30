@@ -81,6 +81,7 @@ for (const button of document.querySelectorAll(".practice")) {
 
 const catalog = [...document.querySelectorAll("#view-topics details")];
 const views = [...document.querySelectorAll('[id^="view-"]')];
+const headerBack = document.querySelector("#header-back");
 const tabs = [...document.querySelectorAll(".bottom-nav button")];
 const totalQuestions = Object.values(topics).reduce((total, questions) => total + questions.length, 0);
 const storageKey = "step-to-edu:mock1:solved";
@@ -109,6 +110,10 @@ function markSolved(key, index) {
 }
 
 function openView(view, query = "") {
+  const goingHome = view === "home";
+  if (goingHome && document.activeElement === headerBack) tabs[0].focus({ preventScroll: true });
+  headerBack.disabled = goingHome;
+  headerBack.closest(".app-header").classList.toggle("has-back", !goingHome);
   for (const section of views) {
     const visible = section.id === `view-${view}`;
     if (visible && section.hidden) section.classList.add("view-enter");
