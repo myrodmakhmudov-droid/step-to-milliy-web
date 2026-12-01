@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <title>Step To Edu — Математика</title>
   <link rel="stylesheet" href="palette.css">
-  <link rel="stylesheet" href="styles.css?v=daily-streak">
+  <link rel="stylesheet" href="styles.css?v=mock-directions">
 </head>
 <body>
   <main>
@@ -33,7 +33,7 @@
         <div class="tiles">
             <button class="tile" type="button" data-view="topics"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-3-7-3-10-2v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7-1-10 2Zm0 0v15"/></svg></span><span><strong>Справочник</strong><small>Теория и формулы</small></span></button>
             <button class="tile" type="button" data-view="practice"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m4 16-1 5 5-1L21 7l-4-4L4 16Zm10-10 4 4"/></svg></span><span><strong>Практика</strong><small>Задачи по темам</small></span></button>
-            <button class="tile" type="button" data-view="exams"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5H4v16h16V5h-4M8 3h8v5H8zM8 13l2 2 4-4m-6 7h8"/></svg></span><span><strong>Пробные экзамены</strong><small>Миллий · 1 вариант</small></span></button>
+            <button class="tile" type="button" data-view="exams"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5H4v16h16V5h-4M8 3h8v5H8zM8 13l2 2 4-4m-6 7h8"/></svg></span><span><strong>Пробные экзамены</strong><small>Нац. сертификат, ДТМ, SAT</small></span></button>
             <button class="tile" type="button" data-view="progress"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V13h4v8zm6 0V8h4v13zm6 0V3h4v18z"/></svg></span><span><strong>Прогресс</strong><small>Решённые задачи</small></span></button>
         </div>
         <button type="button" class="daily booking-entry" data-view="booking">
@@ -87,14 +87,35 @@
       <div id="practice-topics" class="actions"></div>
     </section>
     <section id="view-exams" hidden>
-      <h2>Пробные экзамены</h2>
-      <div class="panel">
+      <h2>Пробные варианты</h2>
+      <div class="exam-options">
+        <button type="button" data-view="exams-milliy">Нац. сертификат</button>
+        <button type="button" data-view="exams-lyceum">ДТМ (Лицей)</button>
+        <button type="button" data-view="exams-sat">SAT</button>
+      </div>
+    </section>
+    <section id="view-exams-milliy" hidden>
+      <h2>Нац. сертификат</h2>
+      <article class="panel">
         <h3>Миллий · 1 вариант</h3>
-        <p>Тренировка по трём задачам из первого МОКа. Полный вариант доступен в чате бота в разделе «МОКи» → «Миллий».</p>
+        <p>Полный вариант в PDF. Три задачи доступны для тренировки здесь.</p>
+        <a class="booking-action exam-link" href="https://t.me/StepToEduBot?start=mock_milliy-1">Открыть 1 вариант в боте</a>
         <button id="exam-start" type="button">Начать тренировку</button>
         <p id="exam-result" role="status"></p>
-        <a href="https://t.me/StepToEduBot">Открыть чат с ботом</a>
-      </div>
+      </article>
+      <article class="panel">
+        <h3>Миллий · 2 вариант</h3>
+        <p>Полный вариант в PDF.</p>
+        <a class="booking-action exam-link" href="https://t.me/StepToEduBot?start=mock_milliy-2">Открыть 2 вариант в боте</a>
+      </article>
+    </section>
+    <section id="view-exams-lyceum" hidden>
+      <h2>ДТМ (Лицей)</h2>
+      <div class="panel">Варианты готовятся.</div>
+    </section>
+    <section id="view-exams-sat" hidden>
+      <h2>SAT</h2>
+      <div class="panel">Варианты готовятся.</div>
     </section>
     <section id="view-booking" aria-labelledby="booking-title" hidden>
       <h2 id="booking-title">Запись на пробник</h2>
@@ -158,6 +179,6 @@
     <button type="button" data-view="progress"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V13h4v8zm6 0V8h4v13zm6 0V3h4v18z"/></svg><span>Прогресс</span></button>
   </nav>
   <script defer src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script defer src="practice.js?v=daily-streak"></script>
+  <script defer src="practice.js?v=mock-directions"></script>
 </body>
 </html>

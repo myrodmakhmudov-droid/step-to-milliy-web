@@ -304,3 +304,8 @@ summary strong { color: var(--ink); display: block; margin-left: 1rem; }
   .brand { gap: .4rem; padding-inline: .55rem; font-size: 1.05rem; }
   .brand-mark svg { width: 1.15rem; height: 1.15rem; }
 }
+
+.exam-options { display: grid; gap: .55rem; }
+.exam-options button { text-align: start; }
+.exam-link + #exam-start { margin-top: .65rem; }
+#exam-result:empty { display: none; }

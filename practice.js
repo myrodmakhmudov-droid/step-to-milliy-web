@@ -70,7 +70,7 @@ function showExercise(topic, index = 0, exam = null, dailyDate = null) {
     next.textContent = finished ? "Посмотреть результат" : "Следующая задача";
     next.onclick = () => {
       if (finished) {
-        openView("exams");
+        openView("exams-milliy");
         document.querySelector("#exam-result").textContent = `Верных ответов: ${exam.score} из ${catalog.length}.`;
       } else {
         exam.position += 1;
@@ -122,6 +122,7 @@ function markSolved(key, index) {
 function openView(view, query = "") {
   const goingHome = view === "home";
   if (goingHome && document.activeElement === headerBack) tabs[0].focus({ preventScroll: true });
+  headerBack.dataset.view = view.startsWith("exams-") ? "exams" : "home";
   headerBack.disabled = goingHome;
   headerBack.closest(".app-header").classList.toggle("has-back", !goingHome);
   for (const section of views) {
@@ -334,6 +335,17 @@ function renderMockDetails() {
   }
 }
 
+for (const link of document.querySelectorAll(".exam-link")) {
+  link.onclick = event => openTelegramDestination(event, link.href);
+}
+
+function openTelegramDestination(event, url) {
+  if (window.Telegram?.WebApp?.openTelegramLink) {
+    event.preventDefault();
+    window.Telegram.WebApp.openTelegramLink(url);
+  }
+}
+
 function moveCalendarMonth(offset) {
   const month = new Date(calendarMonth);
   calendarMonth = Date.UTC(month.getUTCFullYear(), month.getUTCMonth() + offset, 1);
@@ -352,11 +364,7 @@ bookingAction.onclick = event => {
     refreshBooking();
     return;
   }
-  const openTelegramLink = window.Telegram?.WebApp?.openTelegramLink;
-  if (openTelegramLink) {
-    event.preventDefault();
-    window.Telegram.WebApp.openTelegramLink(bookingAction.href);
-  }
+  openTelegramDestination(event, bookingAction.href);
 };
 function refreshBooking() {
   for (const cell of calendarGrid.querySelectorAll("[data-open='true']")) {
