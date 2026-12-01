@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <title>Step To Edu — Математика</title>
   <link rel="stylesheet" href="palette.css">
-  <link rel="stylesheet" href="styles.css?v=mock-directions">
+  <link rel="stylesheet" href="styles.css?v=handbook">
 </head>
 <body>
   <main>
@@ -60,6 +60,11 @@
     <section id="view-topics" aria-labelledby="topics-title" hidden>
       <h2 id="topics-title">Справочник</h2>
       <p id="no-topics" hidden>По этому запросу ничего не найдено.</p>
+      <label class="handbook-search">Поиск по справочнику
+        <input type="search" id="handbook-search" placeholder="Например, дискриминант">
+      </label>
+      <div id="handbook-sections"></div>
+      <h3 id="practice-topics-title">Разборы из МОКа</h3>
       <details id="mock1-percent" open>
         <summary>Арифметика <strong>Проценты и смеси</strong></summary>
         <p class="formula">Среднее по долям = w₁p₁ + w₂p₂, где w₁ + w₂ = 1</p>
@@ -179,6 +184,7 @@
     <button type="button" data-view="progress"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V13h4v8zm6 0V8h4v13zm6 0V3h4v18z"/></svg><span>Прогресс</span></button>
   </nav>
   <script defer src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script defer src="practice.js?v=mock-directions"></script>
+  <script defer src="handbook-data.js?v=1"></script>
+  <script defer src="practice.js?v=handbook"></script>
 </body>
 </html>

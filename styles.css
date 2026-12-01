@@ -309,3 +309,29 @@ summary strong { color: var(--ink); display: block; margin-left: 1rem; }
 .exam-options button { text-align: start; }
 .exam-link + #exam-start { margin-top: .65rem; }
 #exam-result:empty { display: none; }
+
+.handbook-search { display: grid; gap: .3rem; color: var(--page-text); }
+.handbook-search input {
+  width: 100%;
+  min-height: 44px;
+  padding: .45rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+#handbook-sections { display: grid; gap: .55rem; }
+.handbook-group > summary { font-weight: 750; }
+.handbook-topic { margin-top: .55rem; padding: .65rem .8rem; }
+.handbook-topic > summary { color: var(--ink); font-weight: 650; }
+.handbook-topic h4 { margin: .85rem 0 .2rem; color: var(--accent); }
+.handbook-topic p { margin: 0; overflow-wrap: anywhere; }
+.handbook-formula, .handbook-example {
+  padding: .55rem .65rem;
+  border-radius: .45rem;
+  background: #f5e4e9;
+}
+.handbook-example { background: #f6eeec; }
+.handbook-file { margin-top: .85rem; }
+#practice-topics-title { color: var(--page-text); margin: .65rem 0 0; }

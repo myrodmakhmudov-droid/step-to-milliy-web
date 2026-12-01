@@ -90,6 +90,68 @@ for (const button of document.querySelectorAll(".practice")) {
 }
 
 const catalog = [...document.querySelectorAll("#view-topics details")];
+const handbookSearch = document.querySelector("#handbook-search");
+const handbookSections = document.querySelector("#handbook-sections");
+const handbookGroups = [];
+
+for (const [section, entries] of Object.entries(handbook)) {
+  const group = document.createElement("details");
+  group.className = "handbook-group";
+  const heading = document.createElement("summary");
+  heading.textContent = section;
+  group.append(heading);
+  const entriesList = [];
+  for (const entry of entries) {
+    const topic = document.createElement("details");
+    topic.className = "handbook-topic";
+    const title = document.createElement("summary");
+    title.textContent = entry.title;
+    topic.append(title);
+    for (const [label, key] of [
+      ["Формулы и свойства", "formula"],
+      ["Как применять", "explanation"],
+      ["Разобранный пример", "example"],
+    ]) {
+      const heading = document.createElement("h4");
+      heading.textContent = label;
+      const paragraph = document.createElement("p");
+      paragraph.className = `handbook-${key}`;
+      paragraph.textContent = entry[key];
+      topic.append(heading, paragraph);
+    }
+    const file = document.createElement("a");
+    file.className = "booking-action handbook-file";
+    file.textContent = "Получить PDF в чате";
+    file.href = `https://t.me/StepToEduBot?start=handbook_${entry.slug}`;
+    file.onclick = event => openTelegramDestination(event, file.href);
+    topic.append(file);
+    group.append(topic);
+    entriesList.push(topic);
+  }
+  handbookSections.append(group);
+  handbookGroups.push({section, group, entriesList});
+}
+
+function filterHandbook(query) {
+  const search = query.trim().toLocaleLowerCase("ru").replaceAll("ё", "е");
+  const terms = search.split(/\s+/u).filter(Boolean);
+  const matches = value => {
+    const text = value.toLocaleLowerCase("ru").replaceAll("ё", "е");
+    return terms.every(term => text.includes(term));
+  };
+
+  for (const {section, group, entriesList} of handbookGroups) {
+    for (const topic of entriesList) topic.hidden = !matches(`${section} ${topic.textContent}`);
+    group.hidden = entriesList.every(topic => topic.hidden);
+    if (terms.length) group.open = !group.hidden;
+  }
+  for (const topic of catalog) topic.hidden = !matches(topic.textContent);
+  const hasPractice = catalog.some(topic => !topic.hidden);
+  document.querySelector("#practice-topics-title").hidden = !hasPractice;
+  document.querySelector("#no-topics").hidden = hasPractice || handbookGroups.some(({group}) => !group.hidden);
+}
+handbookSearch.oninput = () => filterHandbook(handbookSearch.value);
+
 const views = [...document.querySelectorAll('[id^="view-"]')];
 const headerBack = document.querySelector("#header-back");
 const tabs = [...document.querySelectorAll(".bottom-nav button")];
@@ -137,9 +199,8 @@ function openView(view, query = "") {
   }
   exercise.hidden = true;
   if (view === "topics") {
-    const search = query.trim().toLocaleLowerCase("ru");
-    for (const topic of catalog) topic.hidden = !topic.textContent.toLocaleLowerCase("ru").includes(search);
-    document.querySelector("#no-topics").hidden = catalog.some(topic => !topic.hidden);
+    handbookSearch.value = query;
+    filterHandbook(query);
   }
   if (view === "progress") {
     document.querySelector("#progress-summary").textContent = `Решено задач: ${solved.size} из ${totalQuestions}.`;
@@ -184,6 +245,7 @@ document.querySelector("#exam-start").onclick = () => {
 
 const firstMockMonth = Date.UTC(2026, 10, 1);
 const firstMockDate = "2026-11-15";
+const datesWithoutMock = new Set(["2026-11-29"]);
 const mockResults = {
   "2026-11-15": "https://t.me/SteptoMILLIY/72",
   "2026-11-22": "https://t.me/SteptoMILLIY/85",
@@ -256,6 +318,11 @@ function registrationDeadline(date) {
   return Date.parse(`${date}T08:00:00+05:00`);
 }
 
+function lastCalendarMonth() {
+  const today = new Date(tashkentDate.format(new Date()));
+  return Date.UTC(today.getUTCFullYear(), today.getUTCMonth() + 1, 1);
+}
+
 function renderCalendar() {
   const month = new Date(calendarMonth);
   const year = month.getUTCFullYear();
@@ -274,7 +341,7 @@ function renderCalendar() {
   for (let day = 1; day <= days; day += 1) {
     const value = new Date(Date.UTC(year, monthIndex, day));
     const date = value.toISOString().slice(0, 10);
-    const isMock = value.getUTCDay() === 0 && date >= firstMockDate;
+    const isMock = value.getUTCDay() === 0 && date >= firstMockDate && !datesWithoutMock.has(date);
     const cell = document.createElement(isMock ? "button" : "span");
     cell.textContent = day;
     if (isMock) {
@@ -296,6 +363,7 @@ function renderCalendar() {
   }
   document.querySelector("#calendar-month").textContent = mockMonthLabel.format(month);
   calendarPrev.disabled = calendarMonth <= firstMockMonth;
+  updateCalendarLimit();
   calendarGrid.replaceChildren(...cells);
 }
 
@@ -346,9 +414,15 @@ function openTelegramDestination(event, url) {
   }
 }
 
+function updateCalendarLimit() {
+  calendarNext.disabled = calendarMonth >= lastCalendarMonth();
+}
+
 function moveCalendarMonth(offset) {
   const month = new Date(calendarMonth);
-  calendarMonth = Date.UTC(month.getUTCFullYear(), month.getUTCMonth() + offset, 1);
+  const target = Date.UTC(month.getUTCFullYear(), month.getUTCMonth() + offset, 1);
+  if (target < firstMockMonth || target > lastCalendarMonth()) return;
+  calendarMonth = target;
   selectedMock = null;
   renderCalendar();
   renderMockDetails();
@@ -367,6 +441,7 @@ bookingAction.onclick = event => {
   openTelegramDestination(event, bookingAction.href);
 };
 function refreshBooking() {
+  updateCalendarLimit();
   for (const cell of calendarGrid.querySelectorAll("[data-open='true']")) {
     if (Date.now() >= registrationDeadline(cell.dataset.date)) cell.dataset.open = false;
   }
