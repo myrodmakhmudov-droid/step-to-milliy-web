@@ -335,3 +335,8 @@ summary strong { color: var(--ink); display: block; margin-left: 1rem; }
 .handbook-example { background: #f6eeec; }
 .handbook-file { margin-top: .85rem; }
 #practice-topics-title { color: var(--page-text); margin: .65rem 0 0; }
+
+.math-fact h2, .math-fact p { margin: 0; }
+.math-fact h2 { font-size: 1rem; }
+.math-fact .fact-equation { color: var(--page-muted); font: 1.55rem/1.35 Georgia, serif; }
+.math-fact p:last-child { max-width: 32rem; justify-self: center; }

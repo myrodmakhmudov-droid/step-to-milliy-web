@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <title>Step To Edu — Математика</title>
   <link rel="stylesheet" href="palette.css">
-  <link rel="stylesheet" href="styles.css?v=handbook">
+  <link rel="stylesheet" href="styles.css?v=home-tabs">
 </head>
 <body>
   <main>
@@ -34,15 +34,13 @@
             <button class="tile" type="button" data-view="topics"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-3-7-3-10-2v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7-1-10 2Zm0 0v15"/></svg></span><span><strong>Справочник</strong><small>Теория и формулы</small></span></button>
             <button class="tile" type="button" data-view="practice"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m4 16-1 5 5-1L21 7l-4-4L4 16Zm10-10 4 4"/></svg></span><span><strong>Практика</strong><small>Задачи по темам</small></span></button>
             <button class="tile" type="button" data-view="exams"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5H4v16h16V5h-4M8 3h8v5H8zM8 13l2 2 4-4m-6 7h8"/></svg></span><span><strong>Пробные экзамены</strong><small>Нац. сертификат, ДТМ, SAT</small></span></button>
-            <button class="tile" type="button" data-view="progress"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V13h4v8zm6 0V8h4v13zm6 0V3h4v18z"/></svg></span><span><strong>Прогресс</strong><small>Решённые задачи</small></span></button>
+        <button type="button" class="tile" id="daily">
+          <span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h2m3 0h2"/></svg></span>
+          <span><strong>Задача дня</strong><small>Одна задача для разминки</small></span>
+        </button>
         </div>
         <button type="button" class="daily booking-entry" data-view="booking">
           <span><strong>Запись на пробник</strong><small>Воскресные МОКи по математике</small></span>
-          <span class="arrow" aria-hidden="true">→</span>
-        </button>
-        <button type="button" class="daily" id="daily">
-          <span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h2m3 0h2"/></svg></span>
-          <span><strong>Задача дня</strong><small>Одна задача для разминки</small></span>
           <span class="arrow" aria-hidden="true">→</span>
         </button>
       </div>
@@ -56,6 +54,11 @@
           </figcaption>
         </div>
       </figure>
+      <article class="math-quote math-fact" aria-labelledby="math-fact-title">
+        <h2 id="math-fact-title">Математический факт</h2>
+        <p class="fact-equation">1 + 3 + 5 + 7 = 4²</p>
+        <p>Сумма первых n нечётных чисел равна n². Представь квадрат из клеток: чтобы увеличить его сторону на одну клетку, нужно добавить Г-образный слой. В каждом новом слое на две клетки больше, чем в предыдущем.</p>
+      </article>
     </section>
     <section id="view-topics" aria-labelledby="topics-title" hidden>
       <h2 id="topics-title">Справочник</h2>
@@ -155,6 +158,20 @@
         <a id="booking-action" class="booking-action" hidden></a>
       </section>
     </section>
+    <section id="view-friends" hidden>
+      <h2>Друзья</h2>
+      <div class="panel">
+        <p>Открой личную ссылку, чтобы пригласить друга и проверить, сколько приглашений подтверждено.</p>
+        <a class="booking-action telegram-link" href="https://t.me/StepToEduBot?start=open_friends">Мои приглашения в боте</a>
+      </div>
+    </section>
+    <section id="view-profile" hidden>
+      <h2>Профиль</h2>
+      <div class="panel">
+        <p>В профиле бота доступны результаты задач в чате, приглашения и награды.</p>
+        <a class="booking-action telegram-link" href="https://t.me/StepToEduBot?start=open_profile">Мой профиль в боте</a>
+      </div>
+    </section>
     <section id="view-progress" hidden>
       <h2>Прогресс</h2>
       <div class="panel">
@@ -179,12 +196,12 @@
   </main>
   <nav class="bottom-nav" aria-label="Разделы Mini App">
     <button type="button" data-view="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3z"/></svg><span>Главная</span></button>
-    <button type="button" data-view="topics"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-3-7-3-10-2v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7-1-10 2Zm0 0v15"/></svg><span>Темы</span></button>
-    <button type="button" data-view="practice"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m4 16-1 5 5-1L21 7l-4-4L4 16Zm10-10 4 4"/></svg><span>Практика</span></button>
+    <button type="button" data-view="friends"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2m1-14a3 3 0 0 1 0 6m2 2a4 4 0 0 1 3 4v2"/></svg><span>Друзья</span></button>
     <button type="button" data-view="progress"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V13h4v8zm6 0V8h4v13zm6 0V3h4v18z"/></svg><span>Прогресс</span></button>
+    <button type="button" data-view="profile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><circle cx="12" cy="7" r="3.5"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/></svg><span>Профиль</span></button>
   </nav>
   <script defer src="https://telegram.org/js/telegram-web-app.js"></script>
   <script defer src="handbook-data.js?v=1"></script>
-  <script defer src="practice.js?v=handbook"></script>
+  <script defer src="practice.js?v=home-tabs"></script>
 </body>
 </html>

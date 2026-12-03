@@ -194,7 +194,7 @@ function openView(view, query = "") {
     section.hidden = !visible;
   }
   for (const tab of tabs) {
-    if (tab.dataset.view === (view === "daily" ? "practice" : view)) tab.setAttribute("aria-current", "page");
+    if (tab.dataset.view === view) tab.setAttribute("aria-current", "page");
     else tab.removeAttribute("aria-current");
   }
   exercise.hidden = true;
@@ -403,7 +403,7 @@ function renderMockDetails() {
   }
 }
 
-for (const link of document.querySelectorAll(".exam-link")) {
+for (const link of document.querySelectorAll(".exam-link, .telegram-link")) {
   link.onclick = event => openTelegramDestination(event, link.href);
 }
 
