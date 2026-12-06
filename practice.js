@@ -247,7 +247,16 @@ function renderProfile() {
 function openView(view, query = "") {
   const goingHome = view === "home";
   if (goingHome && document.activeElement === headerBack) tabs[0].focus({ preventScroll: true });
-  headerBack.dataset.view = view.startsWith("exams-") ? "exams" : "home";
+  const backViews = {
+    exams: "practice",
+    "exams-milliy": "exams",
+    "exams-lyceum": "exams",
+    "exams-sat": "exams",
+    "info-milliy": "info",
+    "info-lyceum": "info",
+    "info-sat": "info",
+  };
+  headerBack.dataset.view = backViews[view] || "home";
   headerBack.disabled = goingHome;
   headerBack.closest(".app-header").classList.toggle("has-back", !goingHome);
   for (const section of views) {

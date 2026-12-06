@@ -507,3 +507,7 @@ summary strong { color: var(--ink); display: block; margin-left: 1rem; }
 .bottom-nav button { color: #acb9d9; }
 .bottom-nav button:focus-visible { outline-color: #b8ceff; }
 @media (prefers-reduced-motion: reduce) { .cosmic-orb { animation: none; } }
+
+.practice-entry p { margin: .45rem 0 .8rem; }
+.practice-entry button { color: var(--surface); background: var(--accent); border-color: var(--accent); }
+.section-subtitle { margin: .25rem 0 0; color: var(--page-text); font-size: 1rem; }
