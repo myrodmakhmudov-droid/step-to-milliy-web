@@ -24,6 +24,32 @@ const dailyResult = document.querySelector("#daily-result");
 const dailyStreak = document.querySelector("#daily-streak");
 const streakBadge = document.querySelector("#streak-badge");
 
+function celebrateAnswer(button) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelector(".answer-confetti")?.remove();
+  const burst = document.createElement("div");
+  burst.className = "answer-confetti";
+  burst.setAttribute("aria-hidden", "true");
+  const { top, height } = button.getBoundingClientRect();
+  burst.style.setProperty("--origin-y", `${top + height / 2}px`);
+  const colors = ["#57ab79", "#b9dc9c", "#f0bc57", "#e584a0", "#b08bd0"];
+  for (const side of ["left", "right"]) {
+    for (let index = 0; index < 9; index += 1) {
+      const piece = document.createElement("span");
+      piece.style[side] = "0";
+      const spread = Math.min(window.innerWidth * .43, 240);
+      const distance = spread * (.35 + Math.random() * .65);
+      piece.style.setProperty("--distance", `${side === "left" ? distance : -distance}px`);
+      piece.style.setProperty("--rise", `${-25 - Math.random() * 100}px`);
+      piece.style.setProperty("--particle-color", colors[index % colors.length]);
+      piece.style.animationDelay = `${index * 9}ms`;
+      burst.append(piece);
+    }
+  }
+  document.body.append(burst);
+  window.setTimeout(() => burst.remove(), 850);
+}
+
 function showExercise(topic, index = 0, exam = null, dailyDate = null) {
   const [prompt, options, correct, explanation] = topics[topic.id][index];
   exercise.hidden = false;
@@ -42,6 +68,9 @@ function showExercise(topic, index = 0, exam = null, dailyDate = null) {
     button.textContent = option;
     button.onclick = () => {
       const solved = choice === correct;
+      for (const answer of choices.children) answer.classList.remove("answer-correct", "answer-incorrect");
+      button.classList.add(solved ? "answer-correct" : "answer-incorrect");
+      if (solved) celebrateAnswer(button);
       feedback.textContent = `${solved ? "Верно!" : "Пока неверно."} ${explanation}`;
       feedback.className = solved ? "correct" : "incorrect";
       if (solved) markSolved(topic.id, index);
