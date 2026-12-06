@@ -511,3 +511,30 @@ summary strong { color: var(--ink); display: block; margin-left: 1rem; }
 .practice-entry p { margin: .45rem 0 .8rem; }
 .practice-entry button { color: var(--surface); background: var(--accent); border-color: var(--accent); }
 .section-subtitle { margin: .25rem 0 0; color: var(--page-text); font-size: 1rem; }
+
+.friend-card, .progress-panel { display: grid; gap: .6rem; }
+.friend-card p, .progress-panel p { margin: 0; }
+.friend-total { color: var(--accent); font-size: 1.45rem; font-weight: 800; }
+.friend-card progress, .topic-progress-row progress { width: 100%; accent-color: var(--accent); }
+.friend-milestones { display: grid; grid-template-columns: 60% 1fr auto; color: var(--muted); font-size: .77rem; }
+.friend-rewards { display: grid; gap: .5rem; list-style: none; padding: 0; margin: 0; }
+.friend-rewards li { display: grid; padding: .6rem .7rem; border-radius: .6rem; background: var(--tint); }
+.friend-rewards small { color: var(--muted); }
+.friend-refresh { color: var(--accent); text-align: center; font-size: .9rem; }
+#topic-progress { display: grid; gap: .5rem; }
+.topic-progress-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .2rem .4rem;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+}
+.topic-progress-row progress { grid-column: 1 / -1; }
+#activity-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .25rem; }
+#activity-grid button { padding-inline: 0; min-height: 40px; font-size: .78rem; }
+#activity-grid button[data-done="true"], #progress-ranges button[aria-pressed="true"] {
+  color: var(--surface);
+  background: var(--accent);
+  border-color: var(--accent);
+}

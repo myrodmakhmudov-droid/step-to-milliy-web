@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <title>Step To Edu — Математика</title>
   <link rel="stylesheet" href="palette.css">
-  <link rel="stylesheet" href="styles.css?v=practice-info">
+  <link rel="stylesheet" href="styles.css?v=friends-progress">
 </head>
 <body>
   <main>
@@ -199,9 +199,21 @@
     </section>
     <section id="view-friends" hidden>
       <h2>Друзья</h2>
-      <div class="panel">
-        <p>Открой личную ссылку, чтобы пригласить друга и проверить, сколько приглашений подтверждено.</p>
-        <a class="booking-action telegram-link" href="https://t.me/StepToEduBot?start=open_friends">Мои приглашения в боте</a>
+      <div class="panel friend-card">
+        <h3>Подтверждённые приглашения</h3>
+        <p id="friends-total" class="friend-total">Счётчик в боте</p>
+        <progress id="friends-meter" aria-label="Прогресс до пяти приглашений" max="5"></progress>
+        <div class="friend-milestones"><span>0</span><span>3 друга</span><span>5 друзей</span></div>
+        <p class="muted">Друг засчитывается после подтверждения подписки в боте.</p>
+      </div>
+      <div class="panel friend-card">
+        <h3>Награды</h3>
+        <ul class="friend-rewards">
+          <li><strong>3 друга</strong><span>Три разбора из МОКа № 1</span><small id="reward-three"></small></li>
+          <li><strong>5 друзей</strong><span>Три разбора из МОКа № 2</span><small id="reward-five"></small></li>
+        </ul>
+        <a class="booking-action telegram-link" id="invite-friend" href="https://t.me/StepToEduBot?start=open_friends">Пригласить друга</a>
+        <a class="friend-refresh telegram-link" href="https://t.me/StepToEduBot?start=open_friends">Счётчик и награды в боте</a>
       </div>
     </section>
     <section id="view-profile" aria-labelledby="profile-title" hidden>
@@ -222,9 +234,22 @@
     </section>
     <section id="view-progress" hidden>
       <h2>Прогресс</h2>
-      <div class="panel">
+      <div class="panel progress-panel">
+        <h3>Результаты по темам</h3>
         <p id="progress-summary" role="status"></p>
-        <p class="muted">Результаты хранятся в этом браузере и не синхронизируются с ботом.</p>
+        <div id="topic-progress"></div>
+        <p id="topic-progress-detail" class="muted" role="status">Выбери тему, чтобы увидеть, сколько задач осталось.</p>
+      </div>
+      <div class="panel progress-panel">
+        <h3>Трекер задачи дня</h3>
+        <div id="progress-ranges" class="actions" aria-label="Период">
+          <button type="button" data-days="7" aria-pressed="true">7 дней</button>
+          <button type="button" data-days="30" aria-pressed="false">30 дней</button>
+        </div>
+        <p id="activity-summary" role="status"></p>
+        <div id="activity-grid"></div>
+        <p id="activity-detail" class="muted" role="status">Выбери дату, чтобы посмотреть отметку.</p>
+        <p class="muted">Прогресс Mini App хранится на этом устройстве.</p>
       </div>
     </section>
     <section id="exercise" class="exercise" aria-labelledby="exercise-title" hidden>
@@ -250,6 +275,6 @@
   </nav>
   <script defer src="https://telegram.org/js/telegram-web-app.js"></script>
   <script defer src="handbook-data.js?v=1"></script>
-  <script defer src="practice.js?v=practice-info"></script>
+  <script defer src="practice.js?v=friends-progress"></script>
 </body>
 </html>

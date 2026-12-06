@@ -275,9 +275,8 @@ function openView(view, query = "") {
     filterHandbook(query);
   }
   if (view === "profile") renderProfile();
-  if (view === "progress") {
-    document.querySelector("#progress-summary").textContent = `Решено задач: ${solved.size} из ${totalQuestions}.`;
-  }
+  if (view === "friends") renderFriends();
+  if (view === "progress") renderLearningProgress();
   window.scrollTo(0, 0);
 }
 
@@ -547,3 +546,90 @@ function refreshBooking() {
 }
 renderCalendar();
 setInterval(refreshBooking, 15000);
+
+const landing = new URLSearchParams(location.search);
+
+function renderFriends() {
+  const raw = landing.get("confirmed") ?? "";
+  const confirmed = landing.get("screen") === "friends" && /^\d{1,9}$/u.test(raw) ? Number(raw) : null;
+  const meter = document.querySelector("#friends-meter");
+  meter.value = confirmed ?? 0;
+  meter.setAttribute("aria-valuetext", confirmed === null ? "Открой счётчик в боте" : `${confirmed} приглашений`);
+  document.querySelector("#friends-total").textContent = confirmed === null
+    ? "Счётчик в боте" : `${confirmed} подтверждено`;
+  for (const [goal, selector] of [[3, "#reward-three"], [5, "#reward-five"]]) {
+    const status = document.querySelector(selector);
+    status.textContent = confirmed === null ? "" : confirmed >= goal
+      ? "Доступно в боте" : `Осталось: ${goal - confirmed}`;
+  }
+  const userId = window.Telegram?.WebApp?.initDataUnsafe?.user?.id;
+  if (confirmed !== null && Number.isSafeInteger(userId) && userId > 0) {
+    const share = new URL("https://t.me/share/url");
+    share.searchParams.set("url", `https://t.me/StepToEduBot?start=ref_${userId}`);
+    share.searchParams.set("text", "Step To Edu · подготовка по математике");
+    document.querySelector("#invite-friend").href = share.href;
+  }
+}
+
+const progressRanges = document.querySelector("#progress-ranges");
+let activityDays = 7;
+
+function renderLearningProgress() {
+  document.querySelector("#progress-summary").textContent = `Решено задач: ${solved.size} из ${totalQuestions}.`;
+  const rows = catalog.map(topic => {
+    const name = topic.querySelector("summary strong").textContent;
+    const total = topics[topic.id].length;
+    const answered = topics[topic.id].filter((_, index) => solved.has(`${topic.id}:${index}`)).length;
+    const row = document.createElement("button");
+    row.type = "button";
+    row.className = "topic-progress-row";
+    const label = document.createElement("span");
+    label.textContent = name;
+    const count = document.createElement("strong");
+    count.textContent = `${answered}/${total}`;
+    const bar = document.createElement("progress");
+    bar.max = total;
+    bar.value = answered;
+    bar.setAttribute("aria-label", name);
+    row.append(label, count, bar);
+    row.onclick = () => {
+      document.querySelector("#topic-progress-detail").textContent = answered === total
+        ? `${name}: все задачи решены.` : `${name} · осталось решить: ${total - answered}.`;
+    };
+    return row;
+  });
+  document.querySelector("#topic-progress").replaceChildren(...rows);
+  renderActivity();
+}
+
+function renderActivity() {
+  const today = Date.parse(tashkentDate.format(new Date()));
+  let completed = 0;
+  const cells = [];
+  for (let offset = activityDays - 1; offset >= 0; offset -= 1) {
+    const date = new Date(today - offset * dayMilliseconds);
+    const done = solvedDates.has(date.toISOString().slice(0, 10));
+    if (done) completed += 1;
+    const cell = document.createElement("button");
+    cell.type = "button";
+    cell.textContent = date.getUTCDate();
+    cell.dataset.done = done;
+    const label = `${mockDayLabel.format(date)} · ${done ? "решено" : "нет отметки"}`;
+    cell.setAttribute("aria-label", label);
+    cell.onclick = () => { document.querySelector("#activity-detail").textContent = label; };
+    cells.push(cell);
+  }
+  document.querySelector("#activity-grid").replaceChildren(...cells);
+  document.querySelector("#activity-summary").textContent = `Дней с решением: ${completed} из ${activityDays}.`;
+  document.querySelector("#activity-detail").textContent = "Выбери дату, чтобы посмотреть отметку.";
+}
+
+for (const button of progressRanges.querySelectorAll("button")) {
+  button.onclick = () => {
+    activityDays = Number(button.dataset.days);
+    for (const item of progressRanges.querySelectorAll("button")) item.setAttribute("aria-pressed", String(item === button));
+    renderActivity();
+    button.focus({preventScroll: true});
+  };
+}
+if (landing.get("screen") === "friends") openView("friends");
