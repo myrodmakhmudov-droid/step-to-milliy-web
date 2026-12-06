@@ -341,6 +341,29 @@ function saveDailySolve(date) {
   }
 }
 
+function renderWeek(today) {
+  const monday = Date.parse(today);
+  const offset = (new Date(monday).getUTCDay() + 6) % 7;
+  let completed = 0;
+  const days = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"].map((label, index) => {
+    const day = new Date(monday + (index - offset) * dayMilliseconds).toISOString().slice(0, 10);
+    const done = solvedDates.has(day);
+    if (done) completed += 1;
+    const item = document.createElement("li");
+    item.dataset.state = done ? "done" : day === today ? "today" : "empty";
+    item.setAttribute("aria-label", `${label}: ${done ? "решено" : day === today ? "сегодня" : "нет решения"}`);
+    const mark = document.createElement("span");
+    mark.textContent = done ? "✓" : day === today ? "•" : "–";
+    mark.setAttribute("aria-hidden", "true");
+    item.append(mark, label);
+    return item;
+  });
+  document.querySelector("#week-days").replaceChildren(...days);
+  document.querySelector("#week-count").textContent = `${completed} из 7`;
+  const daily = document.querySelector("#daily");
+  daily.firstChild.textContent = solvedDates.has(today) ? "Открыть задачу " : "Решить ";
+}
+
 function updateStreak() {
   const today = tashkentDate.format(new Date());
   let day = Date.parse(today);
@@ -354,6 +377,7 @@ function updateStreak() {
   const ending = remainder >= 11 && remainder <= 14 ? "дней"
     : count % 10 === 1 ? "день" : [2, 3, 4].includes(count % 10) ? "дня" : "дней";
   const label = `${count} ${ending}`;
+  renderWeek(today);
   document.querySelector("#streak-count").textContent = count;
   streakBadge.setAttribute("aria-label", `Серия: ${label}`);
   return label;

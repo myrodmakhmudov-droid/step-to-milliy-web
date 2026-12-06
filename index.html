@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <title>Step To Edu — Математика</title>
   <link rel="stylesheet" href="palette.css">
-  <link rel="stylesheet" href="styles.css?v=answer-effects">
+  <link rel="stylesheet" href="styles.css?v=cosmic-home">
 </head>
 <body>
   <main>
@@ -22,10 +22,18 @@
     </header>
     <section id="view-home">
       <div class="home-content">
-        <div class="hero">
-          <h1>Математика</h1>
-          <p>Подготовка к Национальному сертификату</p>
-        </div>
+        <article class="cosmic-hero" aria-labelledby="daily-heading">
+          <div class="cosmic-orb" aria-hidden="true"><span>π</span><i></i></div>
+          <div class="cosmic-copy">
+            <p>Математика</p>
+            <h1 id="daily-heading">Задача дня</h1>
+            <button type="button" id="daily">Решить <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <section class="weekly-progress" aria-labelledby="week-title">
+          <div class="week-heading"><h2 id="week-title">На этой неделе</h2><strong id="week-count"></strong></div>
+          <ul id="week-days"></ul>
+        </section>
         <form class="search" id="search-form" role="search">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
           <input type="search" id="search" aria-label="Поиск тем и формул" placeholder="Поиск темы или формулы">
@@ -33,11 +41,7 @@
         <div class="tiles">
             <button class="tile" type="button" data-view="topics"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-3-7-3-10-2v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7-1-10 2Zm0 0v15"/></svg></span><span><strong>Справочник</strong><small>Теория и формулы</small></span></button>
             <button class="tile" type="button" data-view="practice"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m4 16-1 5 5-1L21 7l-4-4L4 16Zm10-10 4 4"/></svg></span><span><strong>Практика</strong><small>Задачи по темам</small></span></button>
-            <button class="tile" type="button" data-view="exams"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5H4v16h16V5h-4M8 3h8v5H8zM8 13l2 2 4-4m-6 7h8"/></svg></span><span><strong>Пробные экзамены</strong><small>Нац. сертификат, ДТМ, SAT</small></span></button>
-        <button type="button" class="tile" id="daily">
-          <span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h2m3 0h2"/></svg></span>
-          <span><strong>Задача дня</strong><small>Одна задача для разминки</small></span>
-        </button>
+            <button class="tile" type="button" data-view="exams"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5H4v16h16V5h-4M8 3h8v5H8zM8 13l2 2 4-4m-6 7h8"/></svg></span><span><strong>МОКи</strong><small>Нац. сертификат, ДТМ, SAT</small></span></button>
         </div>
         <button type="button" class="daily booking-entry" data-view="booking">
           <span><strong>Запись на пробник</strong><small>Воскресные МОКи по математике</small></span>
@@ -211,6 +215,6 @@
   </nav>
   <script defer src="https://telegram.org/js/telegram-web-app.js"></script>
   <script defer src="handbook-data.js?v=1"></script>
-  <script defer src="practice.js?v=answer-effects"></script>
+  <script defer src="practice.js?v=cosmic-home"></script>
 </body>
 </html>
