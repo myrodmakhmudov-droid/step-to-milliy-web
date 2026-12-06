@@ -181,6 +181,40 @@ function markSolved(key, index) {
   }
 }
 
+function renderProfile() {
+  // Telegram's user object is used only for local presentation.
+  const user = window.Telegram?.WebApp?.initDataUnsafe?.user;
+  const names = [user?.first_name, user?.last_name]
+    .filter(name => typeof name === "string" && name.trim())
+    .map(name => name.trim());
+  const username = typeof user?.username === "string" ? user.username.trim() : "";
+  document.querySelector("#profile-title").textContent = names.join(" ") || "Мой профиль";
+  const handle = document.querySelector("#profile-username");
+  handle.hidden = !username;
+  handle.textContent = username ? `@${username}` : "";
+  document.querySelector("#profile-guest").hidden = Boolean(user);
+  const initials = document.querySelector("#profile-initials");
+  initials.textContent = (names.map(name => Array.from(name)[0]).join("")
+    || Array.from(username).slice(0, 2).join("") || "SE").toLocaleUpperCase("ru");
+
+  const photo = document.querySelector("#profile-photo");
+  const url = typeof user?.photo_url === "string" ? user.photo_url : "";
+  photo.onload = () => { photo.hidden = false; };
+  photo.onerror = () => { photo.hidden = true; };
+  if (url.startsWith("https://")) {
+    if (photo.getAttribute("src") !== url) {
+      photo.hidden = true;
+      photo.src = url;
+    }
+  } else {
+    photo.hidden = true;
+    photo.removeAttribute("src");
+  }
+  updateStreak();
+  document.querySelector("#profile-solved").textContent = solved.size;
+  document.querySelector("#profile-streak").textContent = document.querySelector("#streak-count").textContent;
+}
+
 function openView(view, query = "") {
   const goingHome = view === "home";
   if (goingHome && document.activeElement === headerBack) tabs[0].focus({ preventScroll: true });
@@ -202,6 +236,7 @@ function openView(view, query = "") {
     handbookSearch.value = query;
     filterHandbook(query);
   }
+  if (view === "profile") renderProfile();
   if (view === "progress") {
     document.querySelector("#progress-summary").textContent = `Решено задач: ${solved.size} из ${totalQuestions}.`;
   }

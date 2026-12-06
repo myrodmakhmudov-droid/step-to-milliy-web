@@ -340,3 +340,42 @@ summary strong { color: var(--ink); display: block; margin-left: 1rem; }
 .math-fact h2 { font-size: 1rem; }
 .math-fact .fact-equation { color: var(--page-muted); font: 1.55rem/1.35 Georgia, serif; }
 .math-fact p:last-child { max-width: 32rem; justify-self: center; }
+
+.profile-card {
+  display: grid;
+  justify-items: center;
+  gap: .65rem;
+  padding: 1.6rem 1rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  background: linear-gradient(155deg, var(--tint), var(--surface) 55%);
+  text-align: center;
+}
+.profile-avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  overflow: hidden;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--surface);
+  font-size: 1.65rem;
+  font-weight: 750;
+}
+.profile-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.profile-card h2, .profile-secondary { margin: 0; overflow-wrap: anywhere; max-width: 100%; }
+.profile-secondary { color: var(--muted); }
+.profile-metrics {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .6rem;
+  margin: .35rem 0;
+}
+.profile-metrics div { display: grid; padding: .7rem .35rem; border-radius: .75rem; background: var(--surface); }
+.profile-metrics dt { color: var(--muted); font-size: .8rem; }
+.profile-metrics dd { grid-row: 1; margin: 0; color: var(--accent); font-size: 1.4rem; font-weight: 750; }
+.profile-card .booking-action { width: 100%; }

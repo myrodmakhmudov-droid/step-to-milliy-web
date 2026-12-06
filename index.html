@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <title>Step To Edu — Математика</title>
   <link rel="stylesheet" href="palette.css">
-  <link rel="stylesheet" href="styles.css?v=home-tabs">
+  <link rel="stylesheet" href="styles.css?v=profile-card">
 </head>
 <body>
   <main>
@@ -165,12 +165,21 @@
         <a class="booking-action telegram-link" href="https://t.me/StepToEduBot?start=open_friends">Мои приглашения в боте</a>
       </div>
     </section>
-    <section id="view-profile" hidden>
-      <h2>Профиль</h2>
-      <div class="panel">
-        <p>В профиле бота доступны результаты задач в чате, приглашения и награды.</p>
-        <a class="booking-action telegram-link" href="https://t.me/StepToEduBot?start=open_profile">Мой профиль в боте</a>
-      </div>
+    <section id="view-profile" aria-labelledby="profile-title" hidden>
+      <article class="profile-card">
+        <div class="profile-avatar">
+          <span id="profile-initials" aria-hidden="true">SE</span>
+          <img id="profile-photo" alt="" referrerpolicy="no-referrer" hidden>
+        </div>
+        <h2 id="profile-title">Мой профиль</h2>
+        <p id="profile-username" class="profile-secondary" hidden></p>
+        <p id="profile-guest" class="profile-secondary" hidden>Открой Mini App из Telegram, чтобы увидеть свой аккаунт.</p>
+        <dl class="profile-metrics" aria-label="Прогресс в Mini App">
+          <div><dt>Решено задач</dt><dd id="profile-solved"></dd></div>
+          <div><dt>Серия, дней</dt><dd id="profile-streak"></dd></div>
+        </dl>
+        <a class="booking-action telegram-link" href="https://t.me/StepToEduBot?start=open_profile">Профиль и награды в боте</a>
+      </article>
     </section>
     <section id="view-progress" hidden>
       <h2>Прогресс</h2>
@@ -202,6 +211,6 @@
   </nav>
   <script defer src="https://telegram.org/js/telegram-web-app.js"></script>
   <script defer src="handbook-data.js?v=1"></script>
-  <script defer src="practice.js?v=home-tabs"></script>
+  <script defer src="practice.js?v=profile-card"></script>
 </body>
 </html>
