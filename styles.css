@@ -538,3 +538,29 @@ summary strong { color: var(--ink); display: block; margin-left: 1rem; }
   background: var(--accent);
   border-color: var(--accent);
 }
+
+.winter-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 8% 78%, #f5faffa0 0 1px, transparent 2px),
+    radial-gradient(circle at 37% 21%, #f5faff80 0 1px, transparent 2px),
+    radial-gradient(circle at 60% 80%, #f5faffc0 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 17%, #f5faff90 0 1px, transparent 2px),
+    radial-gradient(circle at 93% 58%, #f5faffb0 0 1px, transparent 2px);
+}
+.winter-stars::after {
+  content: "❄";
+  position: absolute;
+  top: .2rem;
+  right: .5rem;
+  color: #dceaff;
+  font-size: 1.5rem;
+  opacity: .7;
+}
+.quote-symbol {
+  justify-self: center;
+  color: var(--page-muted);
+  font: 3rem/1 Georgia, serif;
+}

@@ -89,7 +89,7 @@ function showExercise(topic, index = 0, exam = null, dailyDate = null) {
     return button;
   }));
   review.onclick = () => {
-    openView("topics");
+    openView("practice-rules", topic.id);
     topic.open = true;
     topic.querySelector("summary").focus();
     topic.scrollIntoView({ block: "nearest" });
@@ -118,7 +118,7 @@ for (const button of document.querySelectorAll(".practice")) {
   button.onclick = () => showExercise(button.closest("details"));
 }
 
-const catalog = [...document.querySelectorAll("#view-topics details")];
+const catalog = [...document.querySelectorAll("#view-practice-rules details")];
 const handbookSearch = document.querySelector("#handbook-search");
 const handbookSections = document.querySelector("#handbook-sections");
 const handbookGroups = [];
@@ -174,10 +174,7 @@ function filterHandbook(query) {
     group.hidden = entriesList.every(topic => topic.hidden);
     if (terms.length) group.open = !group.hidden;
   }
-  for (const topic of catalog) topic.hidden = !matches(topic.textContent);
-  const hasPractice = catalog.some(topic => !topic.hidden);
-  document.querySelector("#practice-topics-title").hidden = !hasPractice;
-  document.querySelector("#no-topics").hidden = hasPractice || handbookGroups.some(({group}) => !group.hidden);
+  document.querySelector("#no-topics").hidden = handbookGroups.some(({group}) => !group.hidden);
 }
 handbookSearch.oninput = () => filterHandbook(handbookSearch.value);
 
@@ -249,6 +246,8 @@ function openView(view, query = "") {
   if (goingHome && document.activeElement === headerBack) tabs[0].focus({ preventScroll: true });
   const backViews = {
     exams: "practice",
+    "practice-topics": "practice",
+    "practice-rules": "practice-topics",
     "exams-milliy": "exams",
     "exams-lyceum": "exams",
     "exams-sat": "exams",
@@ -273,6 +272,9 @@ function openView(view, query = "") {
   if (view === "topics") {
     handbookSearch.value = query;
     filterHandbook(query);
+  }
+  if (view === "practice-rules") {
+    for (const topic of catalog) topic.hidden = Boolean(query && topic.id !== query);
   }
   if (view === "profile") renderProfile();
   if (view === "friends") renderFriends();
@@ -372,6 +374,60 @@ function renderWeek(today) {
   daily.firstChild.textContent = solvedDates.has(today) ? "Открыть задачу " : "Решить ";
 }
 
+const weekEditorial = [
+  {
+    quote: "Математика — это искусство давать одно и то же имя разным вещам",
+    author: "Анри Пуанкаре",
+    equation: "1 + 3 + 5 + 7 = 4²",
+    fact: "Сумма первых n нечётных чисел равна n². На клетчатой бумаге каждый следующий квадрат получается добавлением Г-образного слоя: сначала 3 клетки, затем 5, затем 7.",
+  },
+  {
+    quote: "Если формула выглядит чужой, проверь её на маленьких числах",
+    equation: "731 − 137 = 594 = 9 · 66",
+    fact: "Если переставить цифры целого числа, его остаток при делении на 9 останется тем же. Поэтому разность исходного и переставленного чисел всегда делится на 9.",
+  },
+  {
+    quote: "Рисунок помогает увидеть связь, которую трудно заметить в строке вычислений",
+    equation: "C(6, 2) = 15",
+    fact: "Если шесть человек пожмут друг другу руки по одному разу, будет 15 рукопожатий. Каждый пожмёт пять рук, но при подсчёте 6·5 каждое рукопожатие учтётся дважды.",
+  },
+  {
+    quote: "Хороший разбор ошибки начинается с вопроса: на каком шаге я изменил условие?",
+    equation: "0,111… + 0,888… = 1",
+    fact: "Бесконечная десятичная дробь 0,999… равна ровно 1. Её первые n знаков дают число 1 − 10⁻ⁿ, и разность с единицей стремится к нулю.",
+  },
+  {
+    quote: "Прежде чем считать, прикинь, каким должен быть ответ",
+    equation: "a · b ≤ ((a + b)/2)²",
+    fact: "Среди прямоугольников с одинаковым периметром самая большая площадь у квадрата. Например, при периметре 20 прямоугольник 4 × 6 имеет площадь 24, а квадрат 5 × 5 — 25.",
+  },
+  {
+    quote: "Решение становится твоим, когда ты можешь объяснить его без подсказки",
+    equation: "π = C / d",
+    fact: "У всех окружностей отношение длины C к диаметру d одинаково. Если диаметр удвоить, длина окружности тоже удвоится, а площадь круга вырастет в четыре раза.",
+  },
+  {
+    quote: "Иногда лучший способ решить задачу — сменить способ её записи",
+    equation: "1 + 2 + 3 + 4 + 5 + 6 = 21",
+    fact: "Числа от 1 до n можно сложить, попарно сопоставив прямой и обратный порядок. Каждая из n пар даёт n + 1, поэтому исходная сумма равна n(n + 1)/2.",
+  },
+];
+let displayedEditorial = -1;
+
+function renderEditorial(today) {
+  const weekday = (new Date(today).getUTCDay() + 6) % weekEditorial.length;
+  if (weekday === displayedEditorial) return;
+  displayedEditorial = weekday;
+  const entry = weekEditorial[weekday];
+  document.querySelector("#daily-quote").textContent = `«${entry.quote}»`;
+  document.querySelector("#quote-author").textContent = entry.author || "Заметка Step To Edu";
+  document.querySelector("#quote-portrait").hidden = !entry.author;
+  document.querySelector("#quote-source").hidden = !entry.author;
+  document.querySelector("#quote-symbol").hidden = Boolean(entry.author);
+  document.querySelector("#daily-fact-equation").textContent = entry.equation;
+  document.querySelector("#daily-fact").textContent = entry.fact;
+}
+
 function updateStreak() {
   const today = tashkentDate.format(new Date());
   let day = Date.parse(today);
@@ -386,6 +442,7 @@ function updateStreak() {
     : count % 10 === 1 ? "день" : [2, 3, 4].includes(count % 10) ? "дня" : "дней";
   const label = `${count} ${ending}`;
   renderWeek(today);
+  renderEditorial(today);
   document.querySelector("#streak-count").textContent = count;
   streakBadge.setAttribute("aria-label", `Серия: ${label}`);
   return label;

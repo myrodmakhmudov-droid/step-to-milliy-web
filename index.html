@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <title>Step To Edu — Математика</title>
   <link rel="stylesheet" href="palette.css">
-  <link rel="stylesheet" href="styles.css?v=friends-progress">
+  <link rel="stylesheet" href="styles.css?v=winter-week">
 </head>
 <body>
   <main>
@@ -23,6 +23,7 @@
     <section id="view-home">
       <div class="home-content">
         <article class="cosmic-hero" aria-labelledby="daily-heading">
+          <div class="winter-stars" aria-hidden="true"></div>
           <div class="cosmic-orb" aria-hidden="true"><span>π</span><i></i></div>
           <div class="cosmic-copy">
             <p>Математика</p>
@@ -49,19 +50,20 @@
         </button>
       </div>
       <figure class="math-quote">
-        <img src="poincare.jpg" width="283" height="388" loading="lazy" alt="Анри Пуанкаре">
+        <img id="quote-portrait" src="poincare.jpg" width="283" height="388" loading="lazy" alt="Анри Пуанкаре">
+        <div class="quote-symbol" id="quote-symbol" aria-hidden="true" hidden>❝</div>
         <div class="quote-text">
-          <blockquote>«Математика — это искусство давать одно и то же имя разным вещам»</blockquote>
+          <blockquote id="daily-quote">«Математика — это искусство давать одно и то же имя разным вещам»</blockquote>
           <figcaption>
-            <strong>Анри Пуанкаре</strong>
-            <cite><a href="https://commons.wikimedia.org/wiki/File:Science_and_Method,_by_Henri_Poincaré,_1914.pdf">«Наука и метод»</a></cite>
+            <strong id="quote-author">Анри Пуанкаре</strong>
+            <cite id="quote-source"><a href="https://commons.wikimedia.org/wiki/File:Science_and_Method,_by_Henri_Poincaré,_1914.pdf">«Наука и метод»</a></cite>
           </figcaption>
         </div>
       </figure>
       <article class="math-quote math-fact" aria-labelledby="math-fact-title">
         <h2 id="math-fact-title">Математический факт</h2>
-        <p class="fact-equation">1 + 3 + 5 + 7 = 4²</p>
-        <p>Сумма первых n нечётных чисел равна n². Представь квадрат из клеток: чтобы увеличить его сторону на одну клетку, нужно добавить Г-образный слой. В каждом новом слое на две клетки больше, чем в предыдущем.</p>
+        <p class="fact-equation" id="daily-fact-equation">1 + 3 + 5 + 7 = 4²</p>
+        <p id="daily-fact">Сумма первых n нечётных чисел равна n². Представь квадрат из клеток: чтобы увеличить его сторону на одну клетку, нужно добавить Г-образный слой. В каждом новом слое на две клетки больше, чем в предыдущем.</p>
       </article>
     </section>
     <section id="view-topics" aria-labelledby="topics-title" hidden>
@@ -71,7 +73,21 @@
         <input type="search" id="handbook-search" placeholder="Например, дискриминант">
       </label>
       <div id="handbook-sections"></div>
-      <h3 id="practice-topics-title">Разборы из МОКа</h3>
+    </section>
+    <section id="view-practice" hidden>
+      <h2>Практика</h2>
+      <div class="exam-options">
+        <button type="button" data-view="exams">Пробные варианты</button>
+        <button type="button" data-view="practice-topics">Практика по темам</button>
+      </div>
+    </section>
+    <section id="view-practice-topics" hidden>
+      <h2>Практика по темам</h2>
+      <div id="practice-topics" class="actions"></div>
+      <div class="actions"><button type="button" data-view="practice-rules">Разборы из МОКа</button></div>
+    </section>
+    <section id="view-practice-rules" hidden>
+      <h2>Разборы из МОКа</h2>
       <details id="mock1-percent" open>
         <summary>Арифметика <strong>Проценты и смеси</strong></summary>
         <p class="formula">Среднее по долям = w₁p₁ + w₂p₂, где w₁ + w₂ = 1</p>
@@ -93,16 +109,6 @@
         <p>МОК № 22. Найдём cos(2 arctg(3/4)). При t = arctg(3/4) получаем cos 2t = (1 − tg²t)/(1 + tg²t) = (1 − 9/16)/(1 + 9/16) = 7/25.</p>
         <button type="button" class="practice">Проверить знания</button>
       </details>
-    </section>
-    <section id="view-practice" hidden>
-      <h2>Практика</h2>
-      <div class="panel practice-entry">
-        <h3>Пробные варианты</h3>
-        <p>Выбери направление и открой полный вариант.</p>
-        <button type="button" data-view="exams">Выбрать вариант</button>
-      </div>
-      <h3 class="section-subtitle">Задачи по темам</h3>
-      <div id="practice-topics" class="actions"></div>
     </section>
     <section id="view-exams" hidden>
       <h2>Пробные варианты</h2>
@@ -275,6 +281,6 @@
   </nav>
   <script defer src="https://telegram.org/js/telegram-web-app.js"></script>
   <script defer src="handbook-data.js?v=1"></script>
-  <script defer src="practice.js?v=friends-progress"></script>
+  <script defer src="practice.js?v=practice-choice"></script>
 </body>
 </html>
