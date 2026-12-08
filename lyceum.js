@@ -1,4 +1,4 @@
-(() => {
+const lyceumExam = (() => {
   const subjects = {
     math: { name: "Математика", weight: 31, options: "ABCD" },
     eng: { name: "Английский", weight: 31, options: "ABCD" },
@@ -21,7 +21,8 @@
     },
   };
   const field = id => document.querySelector(`#lyceum-${id}`);
-  const storage = "step-to-edu:lyceum:";
+  const legacyStorage = "step-to-edu:lyceum:";
+  const storage = legacyStorage + learningHistory.account + ":";
   const memory = new Map();
   const subjectKeys = Object.keys(subjects);
   const questions = 20;
@@ -37,7 +38,16 @@
   function load(id) {
     if (memory.has(id)) return memory.get(id);
     let saved;
-    try { saved = JSON.parse(localStorage.getItem(storage + id)); } catch { /* storage unavailable */ }
+    try {
+      saved = JSON.parse(localStorage.getItem(storage + id));
+      if (!saved && !localStorage.getItem(legacyStorage+"owner:"+id)) {
+        saved = JSON.parse(localStorage.getItem(legacyStorage + id));
+        if (saved) {
+          localStorage.setItem(storage + id, JSON.stringify(saved));
+          localStorage.setItem(legacyStorage+"owner:"+id,String(learningHistory.account));
+        }
+      }
+    } catch { /* storage unavailable */ }
     const answers = {};
     for (const name of subjectKeys) {
       answers[name] = Array.from({length: questions}, (_, i) => {
@@ -46,7 +56,7 @@
       });
     }
     const cursor = saved?.cursor;
-    const item = {answers, finished: saved?.finished === true, review: saved?.review === true,
+    const item = {answers, eventId: saved?.eventId, completedAt: saved?.completedAt || 0, finished: saved?.finished === true, review: saved?.review === true,
       cursor: Number.isInteger(cursor) && cursor >= 0 && cursor < count ? cursor : 0};
     memory.set(id,item);
     return item;
@@ -69,11 +79,11 @@
     else if (attempt.review) review();
     else question(attempt.cursor);
   }
-  function optionsFor(name, number) {
-    if (name === "math" && variantId === "1" && number === 14) return "ABCDE";
+  function optionsFor(name, number, id = variantId) {
+    if (name === "math" && id === "1" && number === 14) return "ABCDE";
     if (name === "iq") {
-      if (variantId === "1" && number === 4) return "ABC";
-      const four = variantId === "1" ? [8,10,17,18,19,20] : [2,9,13,17,18,19,20];
+      if (id === "1" && number === 4) return "ABC";
+      const four = id === "1" ? [8,10,17,18,19,20] : [2,9,13,17,18,19,20];
       if (four.includes(number)) return "ABCD";
     }
     return subjects[name].options;
@@ -182,6 +192,9 @@
     }));
     field("score").textContent = (score/10).toLocaleString("ru");
     field("total").textContent = 'Верных ответов: ' + total + ' из 60';
+    field("correct").hidden = total === count;
+    field("correct").textContent = "Разобрать ошибки · " + (count-total);
+    field("correct").onclick = () => showMistakes(variantId,"",attempt.answers);
     field("result").querySelector("h3").focus({preventScroll:true});
   }
   subjectKeys.forEach((name,i) => {
@@ -195,11 +208,29 @@
     if (fromSheet || position === count-1) review();
     else question(position+1);
   };
-  field("check").onclick = () => { attempt.finished = true; save(); result(); };
+  function archive(id, item) {
+    const eventId = item.eventId || ("legacy-" + id + "-" + subjectKeys.map(s => item.answers[s].map(a=>a || "0").join("")).join(""));
+    learningHistory.append({kind:"exam", id:eventId, at:item.completedAt, variant:id, answers:item.answers});
+  }
+  for (const id of Object.keys(variants)) {
+    const item = load(id);
+    if (item.finished) archive(id,item);
+  }
+  field("check").onclick = () => {
+    if (!attempt.finished) {
+      attempt.finished = true;
+      attempt.eventId = crypto.randomUUID();
+      attempt.completedAt = Date.now();
+      save();
+    }
+    archive(variantId,attempt);
+    result();
+  };
   field("retry").onclick = () => {
     for (const answers of Object.values(attempt.answers)) answers.fill("");
     Object.assign(attempt,{finished:false,review:false,cursor:0});
     save();
     start(variantId);
   };
+  return {subjects,variants,optionsFor};
 })();

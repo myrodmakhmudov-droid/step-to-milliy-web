@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <title>Step To Edu — Математика</title>
   <link rel="stylesheet" href="palette.css">
-  <link rel="stylesheet" href="styles.css?v=lyceum-clean3">
+  <link rel="stylesheet" href="styles.css?v=learning1">
 </head>
 <body>
   <main>
@@ -78,8 +78,26 @@
       <h2>Практика</h2>
       <div class="exam-options">
         <button type="button" data-view="exams">Пробные варианты</button>
+        <button type="button" data-view="mistakes">Работа над ошибками</button>
         <button type="button" data-view="practice-topics">Практика по темам</button>
       </div>
+    </section>
+    <section id="view-mistakes" hidden>
+      <h2>Работа над ошибками</h2>
+      <div class="panel progress-panel">
+        <label>Предмет <select id="mistake-subject"><option value="">Все предметы</option><option value="math">Математика</option><option value="eng">Английский</option><option value="iq">IQ</option></select></label>
+        <label>Вариант <select id="mistake-variant"><option value="">Оба варианта</option><option>1</option><option>2</option></select></label>
+        <div id="mistake-list"></div>
+      </div>
+    </section>
+    <section id="view-repeat" hidden>
+      <h2>Повторение</h2><article class="panel lyceum-panel">
+        <h3 id="repeat-heading"></h3><div id="repeat-prompt"></div>
+        <div id="repeat-options" class="lyceum-answer"></div>
+        <p id="repeat-feedback" role="status"></p>
+        <button id="repeat-check" type="button">Проверить ответ</button>
+        <button type="button" data-view="mistakes">К списку</button>
+      </article>
     </section>
     <section id="view-practice-topics" hidden>
       <h2>Практика по темам</h2>
@@ -197,6 +215,7 @@
           <p id="lyceum-total"></p>
         </div>
         <div id="lyceum-breakdown"></div>
+        <button type="button" id="lyceum-correct">Разобрать ошибки</button>
         <button type="button" id="lyceum-retry">Решить заново</button>
       </div>
     </section>
@@ -303,6 +322,9 @@
     </section>
     <section id="view-progress" hidden>
       <h2>Прогресс</h2>
+      <article class="panel progress-panel"><h3>Следующий шаг</h3><div id="learn-next"></div><small id="learn-sync"></small></article>
+      <article class="panel progress-panel"><h3>Лицейские МОКи</h3><div id="learn-trend"></div><div id="learn-detail"></div></article>
+      <article class="panel progress-panel"><h3>Работа над ошибками</h3><div id="learn-review"></div></article>
       <div class="panel progress-panel">
         <h3>Результаты по темам</h3>
         <p id="progress-summary" role="status"></p>
@@ -310,7 +332,7 @@
         <p id="topic-progress-detail" class="muted" role="status">Выбери тему, чтобы увидеть, сколько задач осталось.</p>
       </div>
       <div class="panel progress-panel">
-        <h3>Трекер задачи дня</h3>
+        <h3>Календарь занятий</h3>
         <div id="progress-ranges" class="actions" aria-label="Период">
           <button type="button" data-days="7" aria-pressed="true">7 дней</button>
           <button type="button" data-days="30" aria-pressed="false">30 дней</button>
@@ -318,7 +340,7 @@
         <p id="activity-summary" role="status"></p>
         <div id="activity-grid"></div>
         <p id="activity-detail" class="muted" role="status">Выбери дату, чтобы посмотреть отметку.</p>
-        <p class="muted">Прогресс Mini App хранится на этом устройстве.</p>
+        <p class="muted">Отметки задачи дня и практики по темам хранятся на этом устройстве.</p>
       </div>
     </section>
     <section id="exercise" class="exercise" aria-labelledby="exercise-title" hidden>
@@ -344,8 +366,10 @@
   </nav>
   <script defer src="https://telegram.org/js/telegram-web-app.js"></script>
   <script defer src="handbook-data.js?v=1"></script>
-  <script defer src="practice.js?v=reward-mocks1"></script>
+  <script defer src="practice.js?v=learning1"></script>
   <script defer src="lyceum-english.js?v=1"></script>
-  <script defer src="lyceum.js?v=lyceum-clean3"></script>
+  <script defer src="learning-history.js?v=1"></script>
+  <script defer src="lyceum.js?v=learning1"></script>
+  <script defer src="learning.js?v=1"></script>
 </body>
 </html>

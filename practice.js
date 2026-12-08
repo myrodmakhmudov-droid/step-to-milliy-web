@@ -245,7 +245,7 @@ function openView(view, query = "") {
   const goingHome = view === "home";
   if (goingHome && document.activeElement === headerBack) tabs[0].focus({ preventScroll: true });
   const backViews = {
-    exams: "practice",
+    mistakes: "practice", repeat: "mistakes", exams: "practice",
     "practice-topics": "practice",
     "practice-rules": "practice-topics",
     "exams-milliy": "exams",
@@ -280,6 +280,7 @@ function openView(view, query = "") {
   if (view === "profile") renderProfile();
   if (view === "friends") renderFriends();
   if (view === "progress") renderLearningProgress();
+  document.dispatchEvent(new CustomEvent("study-view",{detail:view}));
   window.scrollTo(0, 0);
 }
 
@@ -675,17 +676,34 @@ function renderLearningProgress() {
 
 function renderActivity() {
   const today = Date.parse(tashkentDate.format(new Date()));
+  const activity = new Map();
+  if (typeof learningHistory !== "undefined") {
+    for (const e of learningHistory.events()) {
+      if (!e.at) continue;
+      const day = tashkentDate.format(new Date(e.at));
+      if (!activity.has(day)) activity.set(day, []);
+      activity.get(day).push(e);
+    }
+  }
   let completed = 0;
   const cells = [];
   for (let offset = activityDays - 1; offset >= 0; offset -= 1) {
     const date = new Date(today - offset * dayMilliseconds);
-    const done = solvedDates.has(date.toISOString().slice(0, 10));
+    const stamp = date.toISOString().slice(0, 10);
+    const dailyDone = solvedDates.has(stamp);
+    const logs = activity.get(stamp) || [];
+    const done = dailyDone || logs.length > 0;
     if (done) completed += 1;
     const cell = document.createElement("button");
     cell.type = "button";
     cell.textContent = date.getUTCDate();
     cell.dataset.done = done;
-    const label = `${mockDayLabel.format(date)} · ${done ? "решено" : "нет отметки"}`;
+    const notes = [];
+    if (dailyDone) notes.push("задача дня решена");
+    for (const e of logs.filter(e=>e.kind === "exam")) notes.push("МОК № " + e.variant);
+    const repeats = logs.filter(e=>e.kind === "repeat").length;
+    if (repeats) notes.push("ответов при повторении: " + repeats);
+    const label = mockDayLabel.format(date) + " · " + (notes.join(", ") || "нет отметки");
     cell.setAttribute("aria-label", label);
     cell.onclick = () => { document.querySelector("#activity-detail").textContent = label; };
     cells.push(cell);
