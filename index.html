@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <title>Step To Edu — Математика</title>
   <link rel="stylesheet" href="palette.css">
-  <link rel="stylesheet" href="styles.css?v=lyceum-player">
+  <link rel="stylesheet" href="styles.css?v=question-review2">
 </head>
 <body>
   <main>
@@ -153,22 +153,30 @@
       <div class="panel lyceum-panel" id="lyceum-attempt">
         <div class="actions" id="lyceum-subjects" aria-label="Предмет"></div>
         <p id="lyceum-progress" class="muted" aria-live="polite"></p>
-        <div class="lyceum-page-nav">
-          <button type="button" id="lyceum-prev" aria-label="Предыдущая страница">‹</button>
-          <span id="lyceum-page-label"></span>
-          <button type="button" id="lyceum-next" aria-label="Следующая страница">›</button>
-        </div>
-        <button type="button" id="lyceum-zoom" aria-pressed="false">Увеличить задания</button>
+        <h3 id="lyceum-page-label" tabindex="-1"></h3>
         <div class="lyceum-image"><img id="lyceum-page" alt=""></div>
-        <div id="lyceum-answers"></div>
-        <button type="button" class="lyceum-start" id="lyceum-finish">Завершить вариант</button>
-        <p id="lyceum-status" role="status"></p>
+        <button type="button" id="lyceum-zoom" aria-pressed="false">Увеличить</button>
+        <div id="lyceum-answers" class="lyceum-answer" aria-label="Варианты ответа"></div>
+        <p id="lyceum-feedback" hidden></p>
+        <div class="lyceum-page-nav">
+          <button type="button" id="lyceum-prev">Назад</button>
+          <button type="button" id="lyceum-next">Далее</button>
+        </div>
+        <button type="button" class="lyceum-start" id="lyceum-finish">Завершить</button>
+      </div>
+      <div class="panel lyceum-panel" id="lyceum-review" hidden>
+        <h3 tabindex="-1">Твои ответы</h3>
+        <p id="lyceum-summary"></p>
+        <div id="lyceum-sheet"></div>
+        <button type="button" class="lyceum-start" id="lyceum-check">Проверить</button>
       </div>
       <div class="panel lyceum-panel" id="lyceum-result" hidden>
-        <h3 tabindex="-1">Результат</h3>
-        <p id="lyceum-score"></p>
-        <p id="lyceum-total"></p>
-        <ul id="lyceum-breakdown"></ul>
+        <div class="lyceum-score-card">
+          <h3 tabindex="-1">Итоговый балл</h3>
+          <p><strong id="lyceum-score"></strong> <span>из 146</span></p>
+          <p id="lyceum-total"></p>
+        </div>
+        <div id="lyceum-breakdown"></div>
         <button type="button" id="lyceum-retry">Решить заново</button>
       </div>
     </section>
@@ -317,6 +325,6 @@
   <script defer src="https://telegram.org/js/telegram-web-app.js"></script>
   <script defer src="handbook-data.js?v=1"></script>
   <script defer src="practice.js?v=lyceum-player"></script>
-  <script defer src="lyceum.js?v=1"></script>
+  <script defer src="lyceum.js?v=question-review2"></script>
 </body>
 </html>

@@ -578,3 +578,24 @@ summary strong { color: var(--ink); display: block; margin-left: 1rem; }
 .lyceum-answer button { flex: 1; padding-inline: .15rem; }
 .lyceum-answer button[aria-pressed="true"], #lyceum-subjects button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
 #lyceum-score { font-size: 1.1rem; color: var(--accent); font-weight: 750; }
+
+#view-exams-lyceum-player .lyceum-panel { min-width: 0; }
+.lyceum-image { min-width: 0; background: white; }
+#lyceum-zoom { justify-self: end; font-size: .85rem; }
+.lyceum-page-nav > button { flex: 1; }
+.lyceum-score-card {
+  text-align: center; padding: 1.5rem .75rem;
+  border-radius: 1rem; background: radial-gradient(ellipse at top, #324979, #182941 80%);
+  color: #f5f7ff;
+}
+.lyceum-score-card h3 { font-size: 1rem; font-weight: 550; color: #c3d3f0; }
+#lyceum-score { font-size: clamp(3.4rem, 15vw, 5rem); color: #fff; letter-spacing: -.06em; line-height: 1.25; }
+#lyceum-total { font-size: .95rem; }
+#lyceum-breakdown details { margin-top: .5rem; }
+#lyceum-breakdown summary { cursor: pointer; font-weight: 700; padding-block: .4rem; }
+#lyceum-breakdown details p { margin-block: .6rem; }
+.lyceum-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(58px,1fr)); gap: .35rem; }
+.lyceum-grid button { padding-inline: .15rem; font-variant-numeric: tabular-nums; }
+.lyceum-panel button.wrong-letter { background: #522632; border-color: #b56676; color: #ffe3e8; }
+.lyceum-panel button.right-letter { background: #1d5042; border-color: #76b49a; color: #edfff5; }
+.lyceum-answer button:disabled { opacity: 1; }

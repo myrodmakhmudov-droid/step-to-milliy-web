@@ -11,8 +11,6 @@
         eng: "BCCBCCBCBACBABACCABC",
         iq: "CEEBBBACBBECCAEADCDC",
       },
-      pages: { iq: [[3,1,6],[4,7,13],[5,14,20]], eng: [[6,1,10],[7,11,20]],
-               math: [[8,1,12],[9,13,20]] },
     },
     2: {
       key: {
@@ -20,8 +18,6 @@
         eng: "BCCBCCBCBBABABCBBBBC",
         iq: "CCDACCBADBACADEDABAD",
       },
-      pages: { iq: [[3,1,6],[4,7,13],[5,14,20]], eng: [[6,1,10],[7,11,20]],
-               math: [[8,1,10],[9,11,19],[10,20,20]] },
     },
   };
   const field = id => document.querySelector(`#lyceum-${id}`);
@@ -29,140 +25,170 @@
   const memory = new Map();
   const subjectKeys = Object.keys(subjects);
   const questions = 20;
-  let variantId, attempt, subject, pageIndex;
-
+  const count = questions * subjectKeys.length;
+  let variantId, attempt, position, fromSheet, errorSubject;
+  function button(text, action) {
+    const element = document.createElement("button");
+    element.type = "button";
+    element.textContent = text;
+    element.onclick = action;
+    return element;
+  }
   function load(id) {
     if (memory.has(id)) return memory.get(id);
     let saved;
-    try { saved = JSON.parse(localStorage.getItem(storage + id)); } catch { /* optional storage */ }
+    try { saved = JSON.parse(localStorage.getItem(storage + id)); } catch { /* storage unavailable */ }
     const answers = {};
     for (const name of subjectKeys) {
-      answers[name] = Array.from({length: questions}, (_, index) => {
-        const value = saved?.answers?.[name]?.[index];
-        return typeof value === "string" && value.length === 1 && subjects[name].options.includes(value) ? value : "";
+      answers[name] = Array.from({length: questions}, (_, i) => {
+        const value = saved?.answers?.[name]?.[i];
+        return typeof value === "string" && /^[A-E]$/.test(value) ? value : "";
       });
     }
-    const item = {answers, finished: Boolean(saved?.finished) && Object.values(answers).every(items => items.every(Boolean))};
-    memory.set(id, item);
+    const cursor = saved?.cursor;
+    const item = {answers, finished: saved?.finished === true, review: saved?.review === true,
+      cursor: Number.isInteger(cursor) && cursor >= 0 && cursor < count ? cursor : 0};
+    memory.set(id,item);
     return item;
   }
-
   function save() {
-    try { localStorage.setItem(storage + variantId, JSON.stringify(attempt)); } catch { /* session still works */ }
+    try { localStorage.setItem(storage + variantId, JSON.stringify(attempt)); } catch { /* keep in memory */ }
   }
-
+  function panel(id) {
+    for (const name of ["attempt","review","result"]) field(name).hidden = name !== id;
+    window.scrollTo(0,0);
+  }
   function start(id) {
     variantId = id;
     attempt = load(id);
-    subject = "math";
-    pageIndex = 0;
-    field("title").textContent = `ДТМ (Лицей) · ${id} вариант`;
+    errorSubject = null;
+    fromSheet = false;
+    field("title").textContent = 'ДТМ (Лицей) · Вариант ' + id;
     openView("exams-lyceum-player");
-    if (attempt.finished) showResult();
-    else renderPage();
+    if (attempt.finished) result();
+    else if (attempt.review) review();
+    else question(attempt.cursor);
   }
-
-  function renderProgress() {
-    const answered = Object.values(attempt.answers).flat().filter(Boolean).length;
-    field("progress").textContent = `Заполнено ${answered} из 60`;
-  }
-
-  function renderPage() {
-    field("attempt").hidden = false;
-    field("result").hidden = true;
-    field("status").textContent = "";
-    const pages = variants[variantId].pages[subject];
-    const [page, first, last] = pages[pageIndex];
-    field("prev").disabled = pageIndex === 0;
-    field("next").disabled = pageIndex === pages.length - 1;
-    const range = first === last ? `№ ${first}` : `№ ${first}–${last}`;
-    field("page-label").textContent = range;
-    const image = field("page");
-    image.src = `lyceum-pages/lyceum-${variantId}-${page}.jpg`;
-    image.alt = `${subjects[subject].name} · задания ${range} из исходного PDF`;
-    image.parentElement.classList.remove("is-zoomed");
-    field("zoom").setAttribute("aria-pressed", "false");
-    field("zoom").textContent = "Увеличить задания";
-    for (const tab of field("subjects").children) tab.setAttribute("aria-pressed", String(tab.dataset.subject === subject));
-    const rows = [];
-    for (let number = first; number <= last; number += 1) {
-      const row = document.createElement("fieldset");
-      row.className = "lyceum-answer";
-      const label = document.createElement("legend");
-      label.textContent = `№ ${number}`;
-      row.append(label);
-      for (const option of subjects[subject].options) {
-        const choice = document.createElement("button");
-        choice.type = "button";
-        choice.textContent = option;
-        choice.setAttribute("aria-pressed", String(attempt.answers[subject][number - 1] === option));
-        choice.onclick = () => {
-          attempt.answers[subject][number - 1] = option;
-          for (const button of row.querySelectorAll("button")) button.setAttribute("aria-pressed", String(button === choice));
-          save();
-          renderProgress();
-        };
-        row.append(choice);
-      }
-      rows.push(row);
+  function optionsFor(name, number) {
+    if (name === "math" && variantId === "1" && number === 14) return "ABCDE";
+    if (name === "iq") {
+      if (variantId === "1" && number === 4) return "ABC";
+      const four = variantId === "1" ? [8,10,17,18,19,20] : [2,9,13,17,18,19,20];
+      if (four.includes(number)) return "ABCD";
     }
-    field("answers").replaceChildren(...rows);
-    renderProgress();
+    return subjects[name].options;
   }
-
-  function showResult() {
-    field("attempt").hidden = true;
-    field("result").hidden = false;
-    let correctTotal = 0, score = 0;
-    const rows = subjectKeys.map(name => {
-      const correct = attempt.answers[name].filter((answer, index) => answer === variants[variantId].key[name][index]).length;
-      correctTotal += correct;
+  function question(index) {
+    position = index;
+    const name = subjectKeys[Math.floor(index/questions)];
+    const number = index % questions + 1;
+    const answer = attempt.answers[name][number-1];
+    const key = variants[variantId].key[name][number-1];
+    const locked = attempt.finished;
+    if (!locked) { attempt.cursor = index; save(); }
+    panel("attempt");
+    field("page-label").textContent = subjects[name].name + ' · № ' + number + ' из 20';
+    field("page-label").focus({preventScroll:true});
+    field("progress").textContent = locked ? "Разбор результата" :
+      'Заполнено ' + Object.values(attempt.answers).flat().filter(Boolean).length + ' из 60';
+    field("subjects").hidden = locked || fromSheet;
+    for (const tab of field("subjects").children) tab.setAttribute("aria-pressed",String(tab.dataset.subject === name));
+    const image = field("page");
+    image.src = 'lyceum-items/' + variantId + '-' + name + '-' + number + '.webp';
+    image.alt = 'Условие и варианты ответа. ' + field("page-label").textContent;
+    image.parentElement.classList.remove("is-zoomed");
+    image.parentElement.scrollLeft = 0;
+    field("zoom").textContent = "Увеличить";
+    field("zoom").setAttribute("aria-pressed","false");
+    field("answers").replaceChildren(...Array.from(optionsFor(name,number), letter => {
+      const choice = button(letter, () => {
+        attempt.answers[name][number-1] = letter;
+        save();
+        if (fromSheet) review();
+        else if (position === count-1) question(position);
+        else question(position+1);
+      });
+      choice.disabled = locked;
+      choice.setAttribute("aria-pressed",String(letter === answer));
+      if (locked && letter === key) choice.classList.add("right-letter");
+      else if (locked && letter === answer) choice.classList.add("wrong-letter");
+      return choice;
+    }));
+    field("feedback").hidden = !locked;
+    field("feedback").textContent = (answer ? 'Твой ответ — ' + answer : 'Ответ пропущен') + ' · Верный ответ — ' + key;
+    field("prev").parentElement.hidden = fromSheet || locked;
+    field("prev").disabled = index === 0;
+    field("next").hidden = index === count-1;
+    field("next").textContent = answer ? "Далее" : "Пропустить";
+    field("finish").textContent = locked ? "К результату" : fromSheet ? "К списку ответов" : "Завершить";
+    field("finish").onclick = locked ? result : review;
+  }
+  function review() {
+    fromSheet = false;
+    attempt.review = true;
+    save();
+    panel("review");
+    const missing = Object.values(attempt.answers).flat().filter(a => !a).length;
+    field("summary").textContent = missing ? 'Пропущено: ' + missing + '. Можно заполнить или проверить как есть.' : "Все 60 ответов заполнены.";
+    field("sheet").replaceChildren(...subjectKeys.map((name,group) => {
+      const section = document.createElement("section");
+      const title = document.createElement("h4");
+      title.textContent = subjects[name].name;
+      const grid = document.createElement("div");
+      grid.className = "lyceum-grid";
+      attempt.answers[name].forEach((letter,i) => {
+        const item = button((i+1) + ' · ' + (letter || '—'), () => { fromSheet = true; question(group*questions+i); });
+        if (!letter) item.classList.add("wrong-letter");
+        item.setAttribute("aria-label",subjects[name].name + ', № ' + (i+1) + ', ' + (letter || 'пропуск'));
+        grid.append(item);
+      });
+      section.append(title,grid);
+      return section;
+    }));
+    field("review").querySelector("h3").focus({preventScroll:true});
+  }
+  function result() {
+    panel("result");
+    let total = 0, score = 0;
+    field("breakdown").replaceChildren(...subjectKeys.map((name,group) => {
+      const mistakes = [];
+      attempt.answers[name].forEach((answer,i) => { if (answer !== variants[variantId].key[name][i]) mistakes.push(i); });
+      const correct = questions - mistakes.length;
+      total += correct;
       score += correct * subjects[name].weight;
-      const row = document.createElement("li");
-      row.textContent = `${subjects[name].name}: ${correct} из ${questions}`;
-      return row;
-    });
-    field("breakdown").replaceChildren(...rows);
-    field("total").textContent = `Всего верно: ${correctTotal} из 60`;
-    field("score").textContent = `Итоговый балл: ${(score / 10).toLocaleString("ru")} из 146`;
-    field("result").querySelector("h3").focus();
+      const details = document.createElement("details");
+      details.open = name === errorSubject;
+      const summary = document.createElement("summary");
+      summary.textContent = subjects[name].name + ' · ' + correct + ' из 20';
+      const grid = document.createElement("div");
+      grid.className = "lyceum-grid";
+      for (const i of mistakes) grid.append(button('№ ' + (i+1), () => { errorSubject = name; question(group*questions+i); }));
+      const label = document.createElement("p");
+      label.textContent = mistakes.length ? "Ошибки и пропуски" : "Все ответы верны";
+      details.append(summary,label,grid);
+      return details;
+    }));
+    field("score").textContent = (score/10).toLocaleString("ru");
+    field("total").textContent = 'Верных ответов: ' + total + ' из 60';
+    field("result").querySelector("h3").focus({preventScroll:true});
   }
-
-  for (const [name, settings] of Object.entries(subjects)) {
-    const tab = document.createElement("button");
-    tab.type = "button";
-    tab.textContent = settings.name;
+  subjectKeys.forEach((name,i) => {
+    const tab = button(subjects[name].name, () => question(i*questions));
     tab.dataset.subject = name;
-    tab.onclick = () => { subject = name; pageIndex = 0; renderPage(); };
     field("subjects").append(tab);
-  }
-  for (const button of document.querySelectorAll("[data-lyceum]")) button.onclick = () => start(button.dataset.lyceum);
-  field("prev").onclick = () => { pageIndex -= 1; renderPage(); };
-  field("next").onclick = () => { pageIndex += 1; renderPage(); };
+  });
+  for (const entry of document.querySelectorAll("[data-lyceum]")) entry.onclick = () => start(entry.dataset.lyceum);
+  field("prev").onclick = () => question(position-1);
+  field("next").onclick = () => question(position+1);
   field("zoom").onclick = () => {
     const zoomed = field("page").parentElement.classList.toggle("is-zoomed");
-    field("zoom").setAttribute("aria-pressed", String(zoomed));
-    field("zoom").textContent = zoomed ? "Уменьшить задания" : "Увеличить задания";
+    field("zoom").setAttribute("aria-pressed",String(zoomed));
+    field("zoom").textContent = zoomed ? "Уменьшить" : "Увеличить";
   };
-  field("finish").onclick = () => {
-    const missingSubject = subjectKeys.find(name => attempt.answers[name].some(answer => !answer));
-    if (missingSubject) {
-      const missingNumber = attempt.answers[missingSubject].indexOf("") + 1;
-      subject = missingSubject;
-      pageIndex = variants[variantId].pages[subject].findIndex(([, first, last]) => first <= missingNumber && last >= missingNumber);
-      renderPage();
-      field("status").textContent = `Заполни пропущенный ответ · ${subjects[subject].name}, № ${missingNumber}.`;
-      field("answers").querySelectorAll("fieldset")[missingNumber - variants[variantId].pages[subject][pageIndex][1]]
-        ?.querySelector("button").focus();
-      return;
-    }
-    attempt.finished = true;
-    save();
-    showResult();
-  };
+  field("check").onclick = () => { attempt.finished = true; save(); result(); };
   field("retry").onclick = () => {
     for (const answers of Object.values(attempt.answers)) answers.fill("");
-    attempt.finished = false;
+    Object.assign(attempt,{finished:false,review:false,cursor:0});
     save();
     start(variantId);
   };
