@@ -564,3 +564,17 @@ summary strong { color: var(--ink); display: block; margin-left: 1rem; }
   color: var(--page-muted);
   font: 3rem/1 Georgia, serif;
 }
+
+.lyceum-start { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+.lyceum-start + .exam-link { margin-top: .55rem; }
+.lyceum-panel { display: grid; gap: .65rem; }
+.lyceum-panel p, .lyceum-panel ul { margin: 0; }
+.lyceum-page-nav { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.lyceum-page-nav button:disabled { opacity: .45; }
+.lyceum-image { width: 100%; overflow: auto; border: 1px solid var(--line); border-radius: .6rem; }
+.lyceum-image img { display: block; width: 100%; height: auto; }
+.lyceum-image.is-zoomed img { width: 200%; }
+.lyceum-answer { display: flex; gap: .25rem; min-width: 0; padding: .3rem; margin: .35rem 0; border: 1px solid var(--line); border-radius: .55rem; }
+.lyceum-answer button { flex: 1; padding-inline: .15rem; }
+.lyceum-answer button[aria-pressed="true"], #lyceum-subjects button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+#lyceum-score { font-size: 1.1rem; color: var(--accent); font-weight: 750; }

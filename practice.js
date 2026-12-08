@@ -250,6 +250,7 @@ function openView(view, query = "") {
     "practice-rules": "practice-topics",
     "exams-milliy": "exams",
     "exams-lyceum": "exams",
+    "exams-lyceum-player": "exams-lyceum",
     "exams-sat": "exams",
     "info-milliy": "info",
     "info-lyceum": "info",
