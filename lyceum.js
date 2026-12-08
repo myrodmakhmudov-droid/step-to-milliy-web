@@ -94,20 +94,32 @@
     field("subjects").hidden = locked || fromSheet;
     for (const tab of field("subjects").children) tab.setAttribute("aria-pressed",String(tab.dataset.subject === name));
     const image = field("page");
-    image.src = 'lyceum-items/' + variantId + '-' + name + '-' + number + '.webp';
-    image.alt = 'Условие и варианты ответа. ' + field("page-label").textContent;
-    image.parentElement.classList.remove("is-zoomed");
-    image.parentElement.scrollLeft = 0;
-    field("zoom").textContent = "Увеличить";
-    field("zoom").setAttribute("aria-pressed","false");
-    field("answers").replaceChildren(...Array.from(optionsFor(name,number), letter => {
+    const english = name === "eng" ? lyceumEnglish[variantId][number-1] : null;
+    image.parentElement.hidden = Boolean(english);
+    field("prompt").hidden = !english;
+    const answers = field("answers");
+    answers.classList.toggle("english-options", Boolean(english));
+    if (english) {
+      field("prompt").textContent = english[0];
+    } else {
+      image.src = 'lyceum-items/' + variantId + '-' + name + '-' + number + '.webp?v=clean1';
+      image.alt = 'Условие и варианты ответа. ' + field("page-label").textContent;
+    }
+    answers.replaceChildren(...Array.from(optionsFor(name,number), (letter, i) => {
       const choice = button(letter, () => {
         attempt.answers[name][number-1] = letter;
         save();
-        if (fromSheet) review();
-        else if (position === count-1) question(position);
-        else question(position+1);
+        for (const item of answers.children) item.setAttribute("aria-pressed", String(item === choice));
+        field("progress").textContent = 'Заполнено ' + Object.values(attempt.answers).flat().filter(Boolean).length + ' из 60';
       });
+      if (english) {
+        const badge = document.createElement("span");
+        badge.textContent = letter;
+        const wording = document.createElement("span");
+        wording.lang = "en";
+        wording.textContent = english[i+1];
+        choice.replaceChildren(badge, wording);
+      }
       choice.disabled = locked;
       choice.setAttribute("aria-pressed",String(letter === answer));
       if (locked && letter === key) choice.classList.add("right-letter");
@@ -116,10 +128,10 @@
     }));
     field("feedback").hidden = !locked;
     field("feedback").textContent = (answer ? 'Твой ответ — ' + answer : 'Ответ пропущен') + ' · Верный ответ — ' + key;
-    field("prev").parentElement.hidden = fromSheet || locked;
+    field("prev").parentElement.hidden = locked;
+    field("prev").hidden = fromSheet;
     field("prev").disabled = index === 0;
-    field("next").hidden = index === count-1;
-    field("next").textContent = answer ? "Далее" : "Пропустить";
+    field("finish").hidden = fromSheet && !locked;
     field("finish").textContent = locked ? "К результату" : fromSheet ? "К списку ответов" : "Завершить";
     field("finish").onclick = locked ? result : review;
   }
@@ -179,11 +191,9 @@
   });
   for (const entry of document.querySelectorAll("[data-lyceum]")) entry.onclick = () => start(entry.dataset.lyceum);
   field("prev").onclick = () => question(position-1);
-  field("next").onclick = () => question(position+1);
-  field("zoom").onclick = () => {
-    const zoomed = field("page").parentElement.classList.toggle("is-zoomed");
-    field("zoom").setAttribute("aria-pressed",String(zoomed));
-    field("zoom").textContent = zoomed ? "Уменьшить" : "Увеличить";
+  field("next").onclick = () => {
+    if (fromSheet || position === count-1) review();
+    else question(position+1);
   };
   field("check").onclick = () => { attempt.finished = true; save(); result(); };
   field("retry").onclick = () => {

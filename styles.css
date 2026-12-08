@@ -573,7 +573,6 @@ summary strong { color: var(--ink); display: block; margin-left: 1rem; }
 .lyceum-page-nav button:disabled { opacity: .45; }
 .lyceum-image { width: 100%; overflow: auto; border: 1px solid var(--line); border-radius: .6rem; }
 .lyceum-image img { display: block; width: 100%; height: auto; }
-.lyceum-image.is-zoomed img { width: 200%; }
 .lyceum-answer { display: flex; gap: .25rem; min-width: 0; padding: .3rem; margin: .35rem 0; border: 1px solid var(--line); border-radius: .55rem; }
 .lyceum-answer button { flex: 1; padding-inline: .15rem; }
 .lyceum-answer button[aria-pressed="true"], #lyceum-subjects button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
@@ -581,7 +580,6 @@ summary strong { color: var(--ink); display: block; margin-left: 1rem; }
 
 #view-exams-lyceum-player .lyceum-panel { min-width: 0; }
 .lyceum-image { min-width: 0; background: white; }
-#lyceum-zoom { justify-self: end; font-size: .85rem; }
 .lyceum-page-nav > button { flex: 1; }
 .lyceum-score-card {
   text-align: center; padding: 1.5rem .75rem;
@@ -599,3 +597,12 @@ summary strong { color: var(--ink); display: block; margin-left: 1rem; }
 .lyceum-panel button.wrong-letter { background: #522632; border-color: #b56676; color: #ffe3e8; }
 .lyceum-panel button.right-letter { background: #1d5042; border-color: #76b49a; color: #edfff5; }
 .lyceum-answer button:disabled { opacity: 1; }
+
+#lyceum-prompt {
+  padding: 1.1rem; border-left: 3px solid var(--accent); border-radius: .65rem;
+  background: var(--tint); color: var(--ink); font: 600 1.23rem/1.55 Georgia, serif;
+}
+.lyceum-answer.english-options { display: grid; gap: .45rem; border: 0; padding: 0; }
+.english-options button { display: flex; align-items: center; text-align: left; gap: .75rem; padding: .6rem .8rem; }
+.english-options button span:first-child { min-width: 1.8rem; text-align: center; border: 1px solid currentColor; border-radius: .45rem; }
+.lyceum-answer button:enabled[aria-pressed="true"] { background: #2858bb; color: white; border-color: #214da9; }
