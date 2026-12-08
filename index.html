@@ -123,29 +123,49 @@
       <article class="panel">
         <h3>Миллий · 1 вариант</h3>
         <p>Полный вариант в PDF. Три задачи доступны для тренировки здесь.</p>
-        <a class="booking-action exam-link" href="https://t.me/StepToEduBot?start=mock_milliy-1">Открыть 1 вариант в боте</a>
+        <a class="booking-action exam-link" href="https://t.me/StepToEduBot?start=mock_milliy-1">Скачать файл</a>
         <button id="exam-start" type="button">Начать тренировку</button>
         <p id="exam-result" role="status"></p>
       </article>
       <article class="panel">
         <h3>Миллий · 2 вариант</h3>
         <p>Полный вариант в PDF.</p>
-        <a class="booking-action exam-link" href="https://t.me/StepToEduBot?start=mock_milliy-2">Открыть 2 вариант в боте</a>
+        <a class="booking-action exam-link" href="https://t.me/StepToEduBot?start=mock_milliy-2">Скачать файл</a>
+      </article>
+      <article class="panel" data-reward-goal="3">
+        <h3>3 вариант</h3>
+        <p>Доступ за 3 подтверждённых приглашения.</p>
+        <a class="booking-action exam-link" href="https://t.me/StepToEduBot?start=mock_milliy-3">Проверить доступ в боте</a>
+      </article>
+      <article class="panel" data-reward-goal="5">
+        <h3>4 вариант</h3>
+        <p>Доступ за 5 подтверждённых приглашений.</p>
+        <a class="booking-action exam-link" href="https://t.me/StepToEduBot?start=mock_milliy-4">Проверить доступ в боте</a>
       </article>
     </section>
     <section id="view-exams-lyceum" hidden>
       <h2>ДТМ (Лицей)</h2>
       <article class="panel">
-        <h3>1 вариант · FULL MOK 7</h3>
+        <h3>1 вариант</h3>
         <p>Математика для поступления в лицей.</p>
         <button class="lyceum-start" type="button" data-lyceum="1">Решать в Mini App</button>
-        <a class="booking-action exam-link" href="https://t.me/StepToEduBot?start=mock_lyceum-1">Открыть 1 вариант в боте</a>
+        <a class="booking-action exam-link" href="https://t.me/StepToEduBot?start=mock_lyceum-1">Скачать файл</a>
       </article>
       <article class="panel">
-        <h3>2 вариант · FULL MOK 8</h3>
+        <h3>2 вариант</h3>
         <p>Математика для поступления в лицей.</p>
         <button class="lyceum-start" type="button" data-lyceum="2">Решать в Mini App</button>
-        <a class="booking-action exam-link" href="https://t.me/StepToEduBot?start=mock_lyceum-2">Открыть 2 вариант в боте</a>
+        <a class="booking-action exam-link" href="https://t.me/StepToEduBot?start=mock_lyceum-2">Скачать файл</a>
+      </article>
+      <article class="panel" data-reward-goal="3">
+        <h3>3 вариант</h3>
+        <p>Доступ за 3 подтверждённых приглашения.</p>
+        <a class="booking-action exam-link" href="https://t.me/StepToEduBot?start=mock_lyceum-3">Проверить доступ в боте</a>
+      </article>
+      <article class="panel" data-reward-goal="5">
+        <h3>4 вариант</h3>
+        <p>Доступ за 5 подтверждённых приглашений.</p>
+        <a class="booking-action exam-link" href="https://t.me/StepToEduBot?start=mock_lyceum-4">Проверить доступ в боте</a>
       </article>
     </section>
     <section id="view-exams-lyceum-player" hidden>
@@ -258,8 +278,8 @@
       <div class="panel friend-card">
         <h3>Награды</h3>
         <ul class="friend-rewards">
-          <li><strong>3 друга</strong><span>Три разбора из МОКа № 1</span><small id="reward-three"></small></li>
-          <li><strong>5 друзей</strong><span>Три разбора из МОКа № 2</span><small id="reward-five"></small></li>
+          <li><strong>3 друга</strong><span>Вариант № 3 для лицея и нац. сертификата · три разбора из МОКа № 1</span><small id="reward-three"></small></li>
+          <li><strong>5 друзей</strong><span>Вариант № 4 для лицея и нац. сертификата · три разбора из МОКа № 2</span><small id="reward-five"></small></li>
         </ul>
         <a class="booking-action telegram-link" id="invite-friend" href="https://t.me/StepToEduBot?start=open_friends">Пригласить друга</a>
         <a class="friend-refresh telegram-link" href="https://t.me/StepToEduBot?start=open_friends">Счётчик и награды в боте</a>
@@ -324,7 +344,7 @@
   </nav>
   <script defer src="https://telegram.org/js/telegram-web-app.js"></script>
   <script defer src="handbook-data.js?v=1"></script>
-  <script defer src="practice.js?v=lyceum-player"></script>
+  <script defer src="practice.js?v=reward-mocks1"></script>
   <script defer src="lyceum-english.js?v=1"></script>
   <script defer src="lyceum.js?v=lyceum-clean3"></script>
 </body>

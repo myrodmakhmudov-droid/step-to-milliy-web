@@ -607,9 +607,22 @@ setInterval(refreshBooking, 15000);
 
 const landing = new URLSearchParams(location.search);
 
+const confirmedParam = landing.get("confirmed") ?? "";
+const confirmed = /^\d{1,9}$/u.test(confirmedParam) ? Number(confirmedParam) : null;
+for (const card of document.querySelectorAll("[data-reward-goal]")) {
+  const goal = Number(card.dataset.rewardGoal);
+  if (confirmed === null) continue;
+  const status = card.querySelector("p");
+  const link = card.querySelector("a");
+  if (confirmed >= goal) {
+    status.textContent = "Открыт за приглашения";
+    link.textContent = "Скачать файл";
+  } else {
+    status.textContent = `Подтверждённые приглашения: ${confirmed} из ${goal}`;
+  }
+}
+
 function renderFriends() {
-  const raw = landing.get("confirmed") ?? "";
-  const confirmed = landing.get("screen") === "friends" && /^\d{1,9}$/u.test(raw) ? Number(raw) : null;
   const meter = document.querySelector("#friends-meter");
   meter.value = confirmed ?? 0;
   meter.setAttribute("aria-valuetext", confirmed === null ? "Открой счётчик в боте" : `${confirmed} приглашений`);
