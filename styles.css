@@ -616,3 +616,16 @@ summary strong { color: var(--ink); display: block; margin-left: 1rem; }
 #repeat-prompt p { font: 600 1.2rem/1.5 Georgia, serif; }
 #mistake-list details button { display: block; margin: .4rem 0; width: 100%; text-align: start; }
 #view-mistakes select { font: inherit; padding: .4rem; max-width: 100%; }
+
+.streak-badge { color: #e7efff; background: #223862; border: 1px solid #5273a6; font-variant-numeric: tabular-nums; }
+.visit-flame { width: 1.2rem; height: 1.45rem; color: #8acbff; filter: drop-shadow(0 0 4px #699aff99); }
+#visit-notice:not(:empty) {
+  position: fixed; z-index: 8; top: calc(env(safe-area-inset-top, 0px) + 4.6rem);
+  inset-inline-end: max(1rem, calc((100vw - 40rem) / 2)); padding: .5rem .85rem;
+  border: 1px solid #7c98dd; border-radius: 1rem; background: #182c52; color: #e6efff;
+  font-size: .88rem; box-shadow: 0 4px 18px #080f2540; pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .just-lit .visit-flame { animation: visit-light .65s ease-out; transform-origin: center bottom; }
+  @keyframes visit-light { 0% { opacity: .3; transform: scale(.55); } 60% { transform: scale(1.23); } }
+}

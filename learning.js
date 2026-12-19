@@ -43,7 +43,7 @@ function showMistakes(variant = "", subject = "", answers = null) {
           const id = [e.variant,name,index].join(":");
           result.set(id,{id,variant:e.variant,name,index,skipped:!answer,stage:0,day:null});
         });
-      } else {
+      } else if (e.kind === "repeat") {
         const task = result.get([e.variant,e.subject,e.index].join(":"));
         if (!task) continue;
         const day = tashkentDate.format(new Date(e.at));

@@ -21,7 +21,6 @@ const feedback = document.querySelector("#feedback");
 const review = document.querySelector("#review");
 const next = document.querySelector("#next");
 const dailyResult = document.querySelector("#daily-result");
-const dailyStreak = document.querySelector("#daily-streak");
 const streakBadge = document.querySelector("#streak-badge");
 
 function celebrateAnswer(button) {
@@ -76,7 +75,7 @@ function showExercise(topic, index = 0, exam = null, dailyDate = null) {
       if (solved) markSolved(topic.id, index);
       if (dailyDate) {
         if (solved) saveDailySolve(dailyDate);
-        dailyStreak.textContent = `🔥 Серия: ${updateStreak()}`;
+        renderWeek(tashkentDate.format(new Date()));
         dailyResult.hidden = false;
       }
       review.hidden = Boolean(exam);
@@ -238,7 +237,6 @@ function renderProfile() {
   }
   updateStreak();
   document.querySelector("#profile-solved").textContent = solved.size;
-  document.querySelector("#profile-streak").textContent = document.querySelector("#streak-count").textContent;
 }
 
 function openView(view, query = "") {
@@ -359,11 +357,11 @@ function renderWeek(today) {
   let completed = 0;
   const days = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"].map((label, index) => {
     const day = new Date(monday + (index - offset) * dayMilliseconds).toISOString().slice(0, 10);
-    const done = solvedDates.has(day);
+    const done = visitDates.has(day);
     if (done) completed += 1;
     const item = document.createElement("li");
     item.dataset.state = done ? "done" : day === today ? "today" : "empty";
-    item.setAttribute("aria-label", `${label}: ${done ? "решено" : day === today ? "сегодня" : "нет решения"}`);
+    item.setAttribute("aria-label", `${label}: ${done ? "вход засчитан" : day === today ? "сегодня" : "нет входа"}`);
     const mark = document.createElement("span");
     mark.textContent = done ? "✓" : day === today ? "•" : "–";
     mark.setAttribute("aria-hidden", "true");
@@ -430,12 +428,28 @@ function renderEditorial(today) {
   document.querySelector("#daily-fact").textContent = entry.fact;
 }
 
+// Old solve dates are evidence of visits. Claim the shared legacy list once.
+const visitDates = new Set();
+function importPastVisits(today) {
+  try {
+    const ownerKey = "step-to-edu:daily:visits-imported";
+    if (localStorage.getItem(ownerKey) !== null) return;
+    for (const date of solvedDates) {
+      if (date >= today) continue;
+      const at = Date.parse(date + "T12:00:00+05:00");
+      if (Number.isFinite(at) && tashkentDate.format(new Date(at)) === date)
+        learningHistory.append({kind:"visit", id:"visit-" + date, at});
+    }
+    localStorage.setItem(ownerKey,String(learningHistory.account));
+  } catch { /* The current visit still works in memory. */ }
+}
+
 function updateStreak() {
   const today = tashkentDate.format(new Date());
   let day = Date.parse(today);
-  if (!solvedDates.has(today)) day -= dayMilliseconds;
+  if (!visitDates.has(today)) day -= dayMilliseconds;
   let count = 0;
-  while (solvedDates.has(new Date(day).toISOString().slice(0, 10))) {
+  while (visitDates.has(new Date(day).toISOString().slice(0, 10))) {
     count += 1;
     day -= dayMilliseconds;
   }
@@ -446,10 +460,38 @@ function updateStreak() {
   renderWeek(today);
   renderEditorial(today);
   document.querySelector("#streak-count").textContent = count;
-  streakBadge.setAttribute("aria-label", `Серия: ${label}`);
+  document.querySelector("#profile-streak").textContent = count;
+  streakBadge.setAttribute("aria-label", `Серия входов: ${label}`);
   return label;
 }
-updateStreak();
+function refreshVisits() {
+  for (const event of learningHistory.events()) {
+    if (event.kind === "visit") visitDates.add(tashkentDate.format(new Date(event.at)));
+  }
+  updateStreak();
+}
+let noticeTimer;
+function registerVisit() {
+  if (document.hidden) return;
+  const now = new Date();
+  const today = tashkentDate.format(now);
+  importPastVisits(today);
+  refreshVisits();
+  if (visitDates.has(today)) return;
+  learningHistory.append({kind:"visit", id:"visit-" + today, at:now.getTime()});
+  const notice = document.querySelector("#visit-notice");
+  notice.textContent = updateStreak() + " подряд · вход засчитан";
+  streakBadge.classList.remove("just-lit");
+  void streakBadge.offsetWidth;
+  streakBadge.classList.add("just-lit");
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => { notice.textContent = ""; streakBadge.classList.remove("just-lit"); }, 2600);
+}
+document.addEventListener("learning-change",refreshVisits);
+document.addEventListener("visibilitychange",registerVisit);
+window.addEventListener("pageshow",registerVisit);
+window.Telegram?.WebApp?.onEvent?.("activated",registerVisit);
+registerVisit();
 
 const mockMonthLabel = new Intl.DateTimeFormat("ru", {
   timeZone: "UTC", month: "long", year: "numeric",
@@ -699,6 +741,7 @@ function renderActivity() {
     cell.textContent = date.getUTCDate();
     cell.dataset.done = done;
     const notes = [];
+    if (logs.some(e=>e.kind === "visit")) notes.push("вход в Mini App");
     if (dailyDone) notes.push("задача дня решена");
     for (const e of logs.filter(e=>e.kind === "exam")) notes.push("МОК № " + e.variant);
     const repeats = logs.filter(e=>e.kind === "repeat").length;
@@ -709,7 +752,7 @@ function renderActivity() {
     cells.push(cell);
   }
   document.querySelector("#activity-grid").replaceChildren(...cells);
-  document.querySelector("#activity-summary").textContent = `Дней с решением: ${completed} из ${activityDays}.`;
+  document.querySelector("#activity-summary").textContent = `Дней активности: ${completed} из ${activityDays}.`;
   document.querySelector("#activity-detail").textContent = "Выбери дату, чтобы посмотреть отметку.";
 }
 
