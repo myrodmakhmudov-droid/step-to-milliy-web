@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <title>Step To Edu — Математика</title>
   <link rel="stylesheet" href="palette.css">
-  <link rel="stylesheet" href="styles.css?v=visit1">
+  <link rel="stylesheet" href="styles.css?v=arrival2">
 </head>
 <body>
   <main>
@@ -15,12 +15,19 @@
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg>
       </button>
       <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-3-7-3-10-2v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7-1-10 2Zm0 0v15"/></svg></span> Step To Edu
-        <span class="streak-badge" id="streak-badge" role="img" aria-label="Серия входов">
+        <button type="button" class="streak-badge" id="streak-badge" aria-haspopup="dialog" aria-label="Серия входов">
           <svg class="visit-flame" viewBox="0 0 24 28" aria-hidden="true"><path fill="currentColor" d="M13 1c1 6-2 8-1 11 3-1 4-4 4-6 6 6 8 12 4 17-3 4-10 5-15 1C-1 19 3 12 7 8c0 4 1 5 2 6 1-4-1-8 4-13Z"/><path fill="#e3f4ff" d="M12 15c0 3 2 3 3 5 1 3-1 5-3 5-3 0-5-2-4-5 1-2 3-2 4-5Z"/></svg> <strong aria-hidden="true" id="streak-count">0</strong>
-        </span>
+        </button>
       </div>
     </header>
-    <div id="visit-notice" role="status" aria-live="polite"></div>
+    <dialog id="visit-splash" aria-labelledby="arrival-title">
+      <div class="arrival-content">
+        <div class="arrival-emblem" aria-hidden="true"></div>
+        <h2 id="arrival-title"><strong id="arrival-number"></strong><span id="arrival-label"></span></h2>
+        <ul id="arrival-week" aria-label="Входы на этой неделе"></ul>
+        <form method="dialog"><button autofocus>Продолжить</button></form>
+      </div>
+    </dialog>
     <section id="view-home">
       <div class="home-content">
         <article class="cosmic-hero" aria-labelledby="daily-heading">
@@ -367,7 +374,7 @@
   <script defer src="https://telegram.org/js/telegram-web-app.js"></script>
   <script defer src="handbook-data.js?v=1"></script>
   <script defer src="learning-history.js?v=1"></script>
-  <script defer src="practice.js?v=visit1"></script>
+  <script defer src="practice.js?v=arrival2"></script>
   <script defer src="lyceum-english.js?v=1"></script>
   <script defer src="lyceum.js?v=learning1"></script>
   <script defer src="learning.js?v=visit1"></script>

@@ -470,22 +470,35 @@ function refreshVisits() {
   }
   updateStreak();
 }
-let noticeTimer;
+const splash = document.querySelector("#visit-splash");
+const splashKey = "step-to-edu:arrival:" + learningHistory.account;
+let lastArrival;
+try { lastArrival = localStorage.getItem(splashKey); } catch { /* session only */ }
+splash.querySelector(".arrival-emblem").append(streakBadge.querySelector("svg").cloneNode(true));
+function showArrival() {
+  const label = updateStreak();
+  const [number, days] = label.split(" ");
+  document.querySelector("#arrival-number").textContent = number;
+  document.querySelector("#arrival-label").textContent = days + " подряд";
+  const marks = document.querySelector("#week-days").children;
+  document.querySelector("#arrival-week").replaceChildren(...Array.from(marks, mark => mark.cloneNode(true)));
+  if (!splash.open) splash.showModal();
+}
+streakBadge.onclick = showArrival;
 function registerVisit() {
   if (document.hidden) return;
   const now = new Date();
   const today = tashkentDate.format(now);
   importPastVisits(today);
   refreshVisits();
-  if (visitDates.has(today)) return;
-  learningHistory.append({kind:"visit", id:"visit-" + today, at:now.getTime()});
-  const notice = document.querySelector("#visit-notice");
-  notice.textContent = updateStreak() + " подряд · вход засчитан";
-  streakBadge.classList.remove("just-lit");
-  void streakBadge.offsetWidth;
-  streakBadge.classList.add("just-lit");
-  clearTimeout(noticeTimer);
-  noticeTimer = setTimeout(() => { notice.textContent = ""; streakBadge.classList.remove("just-lit"); }, 2600);
+  if (!visitDates.has(today)) {
+    learningHistory.append({kind:"visit", id:"visit-" + today, at:now.getTime()});
+  }
+  if (lastArrival !== today) {
+    lastArrival = today;
+    try { localStorage.setItem(splashKey,today); } catch { /* session only */ }
+    showArrival();
+  }
 }
 document.addEventListener("learning-change",refreshVisits);
 document.addEventListener("visibilitychange",registerVisit);
